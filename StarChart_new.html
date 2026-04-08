@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⭐ StarChart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet"/>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.10/babel.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:#0d0820;font-family:'Nunito',sans-serif;color:#fff}
+    textarea,input,select{font-family:'Nunito',sans-serif;color:#fff}
+    ::-webkit-scrollbar{width:4px}
+    ::-webkit-scrollbar-track{background:rgba(255,255,255,.02)}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+    .fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}
+    .inset-0{top:0;right:0;bottom:0;left:0}
+    .top-0{top:0}.top-4{top:1rem}.top-20{top:5rem}.top-1\/2{top:50%}.top-1\/3{top:33.333%}
+    .bottom-0{bottom:0}.bottom-6{bottom:1.5rem}
+    .left-0{left:0}.left-1\/2{left:50%}.left-1\/4{left:25%}
+    .right-0{right:0}.right-4{right:1rem}.right-1\/4{right:25%}
+    .-top-1{top:-0.25rem}.-right-1{right:-0.25rem}.-right-6{right:-1.5rem}.-bottom-6{bottom:-1.5rem}
+    .z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.z-\[80\]{z-index:80}
+    .block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}
+    .flex-1{flex:1 1 0%}.flex-wrap{flex-wrap:wrap}.min-w-0{min-width:0}
+    .items-center{align-items:center}.items-start{align-items:flex-start}
+    .justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.justify-center{justify-content:center}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}
+    .gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}
+    .space-y-1\.5>*+*{margin-top:.375rem}.space-y-2>*+*{margin-top:.5rem}
+    .space-y-3>*+*{margin-top:.75rem}.space-y-4>*+*{margin-top:1rem}
+    .space-y-6>*+*{margin-top:1.5rem}.space-y-8>*+*{margin-top:2rem}
+    .p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}
+    .p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}
+    .px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}
+    .px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}
+    .px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}
+    .py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}
+    .py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+    .py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+    .py-8{padding-top:2rem;padding-bottom:2rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}
+    .py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}
+    .py-20{padding-top:5rem;padding-bottom:5rem}.py-24{padding-top:6rem;padding-bottom:6rem}
+    .pb-3{padding-bottom:.75rem}.pb-5{padding-bottom:1.25rem}.pb-20{padding-bottom:5rem}
+    .pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pr-1{padding-right:.25rem}
+    .mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}
+    .mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}
+    .mb-8{margin-bottom:2rem}.mb-12{margin-bottom:3rem}
+    .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}
+    .mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-16{margin-top:4rem}
+    .ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-auto{margin-left:auto}
+    .mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}
+    .w-4{width:1rem}.w-9{width:2.25rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}
+    .w-14{width:3.5rem}.w-60{width:15rem}.w-72{width:18rem}.w-96{width:24rem}
+    .w-\[500px\]{width:500px}.w-full{width:100%}.w-px{width:1px}
+    .h-4{height:1rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}
+    .h-12{height:3rem}.h-14{height:3.5rem}.h-60{height:15rem}.h-72{height:18rem}.h-96{height:24rem}
+    .h-\[500px\]{height:500px}.h-full{height:100%}
+    .min-h-screen{min-height:100vh}.min-h-\[48px\]{min-height:48px}
+    .max-w-md{max-width:28rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}
+    .max-w-\[120px\]{max-width:120px}
+    .max-h-64{max-height:16rem}.max-h-\[400px\]{max-height:400px}.max-h-\[480px\]{max-height:480px}
+    .text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}
+    .text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}
+    .text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}
+    .text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}
+    .text-6xl{font-size:3.75rem;line-height:1}.text-8xl{font-size:6rem;line-height:1}
+    .text-9xl{font-size:8rem;line-height:1}.text-\[7rem\]{font-size:7rem}.text-\[10px\]{font-size:10px}
+    .font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}
+    .uppercase{text-transform:uppercase}.tracking-widest{letter-spacing:.1em}
+    .leading-none{line-height:1}.leading-tight{line-height:1.25}
+    .text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .text-white{color:#fff}
+    .text-white\/20{color:rgba(255,255,255,.20)}.text-white\/25{color:rgba(255,255,255,.25)}
+    .text-white\/30{color:rgba(255,255,255,.30)}.text-white\/35{color:rgba(255,255,255,.35)}
+    .text-white\/40{color:rgba(255,255,255,.40)}.text-white\/50{color:rgba(255,255,255,.50)}
+    .text-white\/60{color:rgba(255,255,255,.60)}.text-white\/70{color:rgba(255,255,255,.70)}
+    .text-white\/80{color:rgba(255,255,255,.80)}.text-white\/85{color:rgba(255,255,255,.85)}
+    .text-yellow-400{color:#facc15}
+    .text-yellow-400\/60{color:rgba(250,204,21,.60)}.text-yellow-400\/70{color:rgba(250,204,21,.70)}
+    .text-red-400{color:#f87171}
+    .text-red-400\/60{color:rgba(248,113,113,.60)}.text-red-400\/70{color:rgba(248,113,113,.70)}
+    .text-emerald-300{color:#6ee7b7}.text-emerald-400{color:#34d399}.text-indigo-400{color:#818cf8}
+    .text-purple-200{color:#ddd6fe}.text-purple-300{color:#c4b5fd}.text-purple-400{color:#a78bfa}
+    .bg-white\/20{background-color:rgba(255,255,255,.20)}
+    .bg-white\/8{background-color:rgba(255,255,255,.08)}
+    .bg-gradient-to-br,.bg-gradient-to-r{background-image:linear-gradient(var(--grad-dir,to bottom right),var(--grad-from,transparent),var(--grad-to,transparent))}
+    .bg-gradient-to-r{--grad-dir:to right}
+    .from-orange-400{--grad-from:#fb923c}.from-violet-400{--grad-from:#a78bfa}
+    .from-emerald-400{--grad-from:#34d399}.from-sky-400{--grad-from:#38bdf8}
+    .from-pink-400{--grad-from:#f472b6}.from-amber-400{--grad-from:#fbbf24}
+    .from-lime-400{--grad-from:#a3e635}.from-cyan-400{--grad-from:#22d3ee}
+    .from-red-400{--grad-from:#f87171}.from-indigo-400{--grad-from:#818cf8}
+    .to-rose-400{--grad-to:#fb7185}.to-purple-500{--grad-to:#a855f7}
+    .to-teal-500{--grad-to:#14b8a6}.to-blue-500{--grad-to:#3b82f6}
+    .to-fuchsia-500{--grad-to:#d946ef}.to-orange-500{--grad-to:#f97316}
+    .to-green-500{--grad-to:#22c55e}.to-sky-500{--grad-to:#0ea5e9}
+    .to-pink-500{--grad-to:#ec4899}.to-violet-500{--grad-to:#8b5cf6}
+    .border-b{border-bottom-width:1px;border-style:solid}
+    .border-white\/8{border-color:rgba(255,255,255,.08)}
+    .rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}
+    .rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}
+    .rounded-l-full{border-top-left-radius:9999px;border-bottom-left-radius:9999px}
+    .rounded-r-full{border-top-right-radius:9999px;border-bottom-right-radius:9999px}
+    .blur-3xl{filter:blur(64px)}
+    .backdrop-blur-2xl{-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+    .drop-shadow-lg{filter:drop-shadow(0 10px 8px rgba(0,0,0,.04)) drop-shadow(0 4px 3px rgba(0,0,0,.1))}
+    .drop-shadow-2xl{filter:drop-shadow(0 25px 25px rgba(0,0,0,.15))}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+    .opacity-8{opacity:.08}.opacity-12{opacity:.12}.opacity-15{opacity:.15}
+    .opacity-\[0\.07\]{opacity:.07}
+    .overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}
+    .pointer-events-none{pointer-events:none}
+    .select-none{user-select:none}.resize-none{resize:none}.cursor-pointer{cursor:pointer}
+    .transition-all{transition:all .15s ease}.transition-colors{transition:color .15s,background-color .15s,border-color .15s}
+    .duration-700{transition-duration:700ms}
+    .hover\:text-white:hover{color:#fff}
+    .hover\:text-red-400:hover{color:#f87171}
+    .hover\:bg-white\/30:hover{background-color:rgba(255,255,255,.30)}
+    @media(min-width:640px){
+      .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+    }
+    @media(min-width:1024px){
+      .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(900deg);opacity:0}}
+    @keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes starPop{0%{transform:scale(.5);opacity:1}50%{transform:scale(1.3)}100%{transform:scale(2);opacity:0}}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(251,191,36,.25)}50%{box-shadow:0 0 35px rgba(251,191,36,.6)}}
+    @keyframes fadeSlideIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+    .card-hover{transition:transform .2s,box-shadow .2s}
+    .card-hover:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+    .btn-press{transition:transform .1s;cursor:pointer}
+    .btn-press:active{transform:scale(.94)!important}
+    .star-glow{animation:pulseGlow 2.5s infinite}
+    .slide-in{animation:slideIn .35s ease-out}
+    .tab-active{position:relative}
+    .tab-active::after{content:"";position:absolute;bottom:-1px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#fbbf24,#f472b6);border-radius:2px}
+    .day-slots-fade{animation:fadeSlideIn .25s ease-out}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    /* ── Vercel KV + localStorage dual storage ── */
+    window.storage=(function(){
+      var NS='sc::';
+      var _kvUrl='',_kvToken='';
+      function _loadCfg(){_kvUrl=localStorage.getItem('sc-kv-url')||'';_kvToken=localStorage.getItem('sc-kv-token')||'';}
+      _loadCfg();
+      async function _kvGet(k){
+        if(!_kvUrl||!_kvToken)return null;
+        try{
+          var r=await fetch(_kvUrl+'/get/'+encodeURIComponent(k),{headers:{Authorization:'Bearer '+_kvToken}});
+          if(!r.ok)return null;
+          var d=await r.json();
+          return(d.result!=null)?String(d.result):null;
+        }catch(e){return null;}
+      }
+      async function _kvSet(k,v){
+        if(!_kvUrl||!_kvToken)return;
+        try{await fetch(_kvUrl+'/pipeline',{method:'POST',headers:{Authorization:'Bearer '+_kvToken,'Content-Type':'application/json'},body:JSON.stringify([['SET',k,String(v)]])});}catch(e){}
+      }
+      async function _kvTest(url,token){
+        if(!url||!token)return false;
+        try{var r=await fetch(url+'/get/sc-ping',{headers:{Authorization:'Bearer '+token}});return r.ok;}catch(e){return false;}
+      }
+      return {
+        reloadKvConfig:_loadCfg,
+        testKv:_kvTest,
+        get:async function(k){
+          var kv=await _kvGet(k);
+          if(kv!==null)return{key:k,value:kv};
+          var v=localStorage.getItem(NS+k);
+          if(v===null)throw new Error('nf');
+          return{key:k,value:v};
+        },
+        set:async function(k,v){
+          var s=String(v);
+          localStorage.setItem(NS+k,s);
+          _kvSet(k,s);
+          return{key:k,value:s};
+        },
+        delete:async function(k){localStorage.removeItem(NS+k);return{key:k,deleted:true};},
+        list:async function(p){
+          var ks=Object.keys(localStorage).filter(function(k){return k.startsWith(NS+(p||''));}).map(function(k){return k.slice(NS.length);});
+          return{keys:ks};
+        }
+      };
+    })();
+
+    /* ── SHA-256 via Web Crypto ── */
+    async function sha256(text){
+      var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+    }
+  </script>
+
+  <script type="text/babel" data-presets="react">
+const { useState, useEffect, useCallback, useMemo, useRef } = React;
+
+/* ══════════════════════════════════════════
+   CONSTANTS
+══════════════════════════════════════════ */
+const DEFAULT_PASSWORD = "Nh474849***"; // Default — change via Security tab
+const AVATARS = ["🦁","🐼","🦊","🐨","🐯","🦋","🐸","🦄","🐶","🐱","🐻","🐰","🦅","🐬","🦊","🐙"];
+const BG_COLORS = [
+  "from-orange-400 to-rose-400","from-violet-400 to-purple-500",
+  "from-emerald-400 to-teal-500","from-sky-400 to-blue-500",
+  "from-pink-400 to-fuchsia-500","from-amber-400 to-orange-500",
+  "from-lime-400 to-green-500","from-cyan-400 to-sky-500",
+  "from-red-400 to-pink-500","from-indigo-400 to-violet-500",
+];
+
+const ACHIEVEMENTS = [
+  { id:"first_star",   emoji:"🌟", title:"First Star",     desc:"Earned your very first star!",         check:(p)=>p.stars>=1 },
+  { id:"five_stars",   emoji:"🏆", title:"Rising Star",    desc:"Collected 5 stars total",               check:(p)=>p.stars>=5 },
+  { id:"ten_stars",    emoji:"💫", title:"Star Power",     desc:"Reached 10 stars!",                     check:(p)=>p.stars>=10 },
+  { id:"twenty_five",  emoji:"🌙", title:"Super Star",     desc:"Amazing! 25 stars earned",              check:(p)=>p.stars>=25 },
+  { id:"fifty_stars",  emoji:"👑", title:"Star Legend",    desc:"Legendary! 50 stars collected",         check:(p)=>p.stars>=50 },
+  { id:"clean_slate",  emoji:"✨", title:"Clean Slate",    desc:"Zero X marks — keep it up!",            check:(p)=>p.xs===0&&p.history.length>0 },
+  { id:"on_fire",      emoji:"🔥", title:"On Fire",        desc:"Got 3 or more stars in a single award", check:(p)=>p.history.some(h=>h.type==="star"&&h.amount>=3) },
+  { id:"goal_crusher", emoji:"🎯", title:"Goal Crusher",   desc:"Reached your star goal!",               check:(p)=>p.goal>0&&p.stars>=p.goal },
+  { id:"comeback",     emoji:"💪", title:"Comeback Kid",   desc:"More stars than X marks",               check:(p)=>p.stars>p.xs&&p.xs>0 },
+  { id:"century",      emoji:"💯", title:"Century Club",   desc:"100 stars! Absolutely incredible",      check:(p)=>p.stars>=100 },
+];
+
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DAY_FULL = {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
+const DAY_JS   = {Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0}; // JS getDay() values
+
+const SLOT_COLORS = [
+  {id:"violet", label:"School",    bg:"rgba(139,92,246,0.18)",  border:"rgba(139,92,246,0.4)",  text:"#c4b5fd", dot:"#a78bfa"},
+  {id:"amber",  label:"Meals",     bg:"rgba(251,191,36,0.14)",  border:"rgba(251,191,36,0.35)", text:"#fde68a", dot:"#fbbf24"},
+  {id:"emerald",label:"Activity",  bg:"rgba(16,185,129,0.15)",  border:"rgba(16,185,129,0.35)", text:"#a7f3d0", dot:"#34d399"},
+  {id:"pink",   label:"Free Time", bg:"rgba(244,114,182,0.15)", border:"rgba(244,114,182,0.35)",text:"#fbcfe8", dot:"#f472b6"},
+  {id:"sky",    label:"Sleep",     bg:"rgba(56,189,248,0.15)",  border:"rgba(56,189,248,0.35)", text:"#bae6fd", dot:"#38bdf8"},
+  {id:"orange", label:"Chores",    bg:"rgba(251,146,60,0.15)",  border:"rgba(251,146,60,0.35)", text:"#fed7aa", dot:"#fb923c"},
+];
+const colorById = (id) => SLOT_COLORS.find(c=>c.id===id) || SLOT_COLORS[0];
+
+const SLOT_EMOJIS = ["📚","🍳","🍽️","⚽","🎮","😴","🛁","🎨","📺","🎵","🏃","🚌","🧹","🐾","📖","🎸","🧸","🌿","🎭","🍎"];
+
+const DEFAULT_TIMETABLE = {
+  Mon:[
+    {id:"d1",time:"07:30",title:"Wake up & get ready",emoji:"☀️",colorId:"sky"},
+    {id:"d2",time:"08:00",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"d3",time:"08:30",title:"School",emoji:"📚",colorId:"violet"},
+    {id:"d4",time:"15:30",title:"Homework",emoji:"📖",colorId:"violet"},
+    {id:"d5",time:"17:00",title:"Free time / outdoors",emoji:"⚽",colorId:"emerald"},
+    {id:"d6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"d7",time:"20:00",title:"Bath & bedtime routine",emoji:"🛁",colorId:"sky"},
+    {id:"d8",time:"20:30",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Tue:[
+    {id:"e1",time:"07:30",title:"Wake up & get ready",emoji:"☀️",colorId:"sky"},
+    {id:"e2",time:"08:00",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"e3",time:"08:30",title:"School",emoji:"📚",colorId:"violet"},
+    {id:"e4",time:"15:30",title:"Homework",emoji:"📖",colorId:"violet"},
+    {id:"e5",time:"17:00",title:"Free time",emoji:"🎮",colorId:"emerald"},
+    {id:"e6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"e7",time:"20:30",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Wed:[
+    {id:"f1",time:"07:30",title:"Wake up & get ready",emoji:"☀️",colorId:"sky"},
+    {id:"f2",time:"08:00",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"f3",time:"08:30",title:"School",emoji:"📚",colorId:"violet"},
+    {id:"f4",time:"15:30",title:"Chores",emoji:"🧹",colorId:"orange"},
+    {id:"f5",time:"16:30",title:"Free time",emoji:"🎨",colorId:"emerald"},
+    {id:"f6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"f7",time:"20:30",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Thu:[
+    {id:"g1",time:"07:30",title:"Wake up & get ready",emoji:"☀️",colorId:"sky"},
+    {id:"g2",time:"08:00",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"g3",time:"08:30",title:"School",emoji:"📚",colorId:"violet"},
+    {id:"g4",time:"15:30",title:"Homework",emoji:"📖",colorId:"violet"},
+    {id:"g5",time:"17:00",title:"Free time",emoji:"📺",colorId:"emerald"},
+    {id:"g6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"g7",time:"20:30",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Fri:[
+    {id:"h1",time:"07:30",title:"Wake up & get ready",emoji:"☀️",colorId:"sky"},
+    {id:"h2",time:"08:00",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"h3",time:"08:30",title:"School",emoji:"📚",colorId:"violet"},
+    {id:"h4",time:"15:30",title:"Free time",emoji:"🎮",colorId:"emerald"},
+    {id:"h5",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"h6",time:"21:00",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Sat:[
+    {id:"i1",time:"09:00",title:"Wake up",emoji:"☀️",colorId:"sky"},
+    {id:"i2",time:"09:30",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"i3",time:"11:00",title:"Outdoor activity",emoji:"⚽",colorId:"emerald"},
+    {id:"i4",time:"13:00",title:"Lunch",emoji:"🍽️",colorId:"amber"},
+    {id:"i5",time:"14:30",title:"Free time",emoji:"🎨",colorId:"pink"},
+    {id:"i6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"i7",time:"21:00",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+  Sun:[
+    {id:"j1",time:"09:00",title:"Wake up",emoji:"☀️",colorId:"sky"},
+    {id:"j2",time:"09:30",title:"Breakfast",emoji:"🍳",colorId:"amber"},
+    {id:"j3",time:"11:00",title:"Family time",emoji:"🏡",colorId:"pink"},
+    {id:"j4",time:"13:00",title:"Lunch",emoji:"🍽️",colorId:"amber"},
+    {id:"j5",time:"15:00",title:"Quiet time / reading",emoji:"📖",colorId:"violet"},
+    {id:"j6",time:"18:30",title:"Dinner",emoji:"🍽️",colorId:"amber"},
+    {id:"j7",time:"20:30",title:"Lights out",emoji:"😴",colorId:"sky"},
+  ],
+};
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function uid() { return Date.now() + Math.random(); }
+function dateStr() { return new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); }
+function timeStr() { return new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}); }
+function todayDayKey() {
+  const jsDay = new Date().getDay();
+  return DAYS.find(d => DAY_JS[d] === jsDay) || "Mon";
+}
+function sortSlots(slots) {
+  return [...slots].sort((a,b)=>a.time.localeCompare(b.time));
+}
+function fmt12(time24) {
+  if(!time24) return "";
+  const [h,m] = time24.split(":").map(Number);
+  const ampm = h<12?"AM":"PM";
+  const h12  = h===0?12:h>12?h-12:h;
+  return `${h12}:${String(m).padStart(2,"0")} ${ampm}`;
+}
+
+function checkAchievements(person) {
+  const unlocked = new Set(person.achievements || []);
+  ACHIEVEMENTS.forEach(a => { if (!unlocked.has(a.id) && a.check(person)) unlocked.add(a.id); });
+  return [...unlocked];
+}
+function calcStreak(history) {
+  if (!history.length) return 0;
+  const starDays = new Set(history.filter(h=>h.type==="star").map(h=>h.date));
+  const xDays    = new Set(history.filter(h=>h.type==="x").map(h=>h.date));
+  let streak = 0;
+  const today = new Date();
+  for (let i = 0; i < 30; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const ds = d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+    if (starDays.has(ds) && !xDays.has(ds)) { streak++; } else { break; }
+  }
+  return streak;
+}
+function parseDateStr(ds) { return new Date(ds); }
+
+/* ══════════════════════════════════════════
+   VISUAL EFFECTS
+══════════════════════════════════════════ */
+function ConfettiBlast({ active }) {
+  const particles = useRef([]);
+  if (active && particles.current.length === 0) {
+    particles.current = Array.from({length:32}, (_,i) => ({
+      size: 6 + Math.random() * 8,
+      left: Math.random() * 100,
+      dur:  0.7 + Math.random() * 1.5,
+      delay:Math.random() * 0.6,
+      color:["#f59e0b","#ec4899","#8b5cf6","#10b981","#3b82f6","#ef4444","#fbbf24","#34d399"][i%8],
+    }));
+  }
+  if (!active) { particles.current = []; return null; }
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden">
+      {particles.current.map((p,i) => (
+        <div key={i} className="absolute rounded-full" style={{
+          width:`${p.size}px`, height:`${p.size}px`,
+          left:`${p.left}%`, top:"-12px",
+          backgroundColor: p.color,
+          animation:`confettiFall ${p.dur}s ease-in forwards`,
+          animationDelay:`${p.delay}s`,
+        }}/>
+      ))}
+    </div>
+  );
+}
+function StarBurst({ active }) {
+  if (!active) return null;
+  return (
+    <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center">
+      <div className="text-9xl" style={{animation:"starPop 1s ease-out forwards"}}>⭐</div>
+    </div>
+  );
+}
+function AchievementToast({ achievement, onDone }) {
+  useEffect(() => {
+    const t = setTimeout(onDone, 3500);
+    return () => clearTimeout(t);
+  }, [onDone]);
+  return (
+    <div className="fixed top-20 left-1/2 z-[70] slide-in" style={{transform:"translateX(-50%)"}}>
+      <div className="flex items-center gap-3 px-5 py-4 rounded-2xl shadow-2xl" style={{background:"linear-gradient(135deg,#7c3aed,#6d28d9)",border:"1px solid rgba(167,139,250,0.4)"}}>
+        <span className="text-3xl">{achievement.emoji}</span>
+        <div>
+          <div className="font-black text-white text-sm">Achievement Unlocked!</div>
+          <div className="text-purple-200 font-bold text-xs">{achievement.title} — {achievement.desc}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════
+   REUSABLE COMPONENTS
+══════════════════════════════════════════ */
+function Stepper({ value, onChange, min=1, max=20 }) {
+  return (
+    <div className="flex items-center gap-3">
+      <button onClick={()=>onChange(Math.max(min,value-1))} className="w-10 h-10 rounded-xl font-black text-xl btn-press flex items-center justify-center" style={{background:"rgba(255,255,255,0.1)"}}>−</button>
+      <span className="w-10 text-center font-black text-2xl text-white">{value}</span>
+      <button onClick={()=>onChange(Math.min(max,value+1))} className="w-10 h-10 rounded-xl font-black text-xl btn-press flex items-center justify-center" style={{background:"rgba(255,255,255,0.1)"}}>+</button>
+    </div>
+  );
+}
+function Modal({ children, onClose, glowColor="rgba(139,92,246,0.15)" }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      style={{background:"rgba(0,0,0,0.8)",backdropFilter:"blur(10px)"}}
+      onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="w-full max-w-md rounded-3xl p-6 slide-in my-4" style={{background:"#1a1030",boxShadow:`0 0 80px ${glowColor}`,border:"1px solid rgba(255,255,255,0.1)"}}>
+        {children}
+      </div>
+    </div>
+  );
+}
+function ProgressBar({ value, max, color="#fbbf24", bg="rgba(251,191,36,0.1)", height=8 }) {
+  const pct = max > 0 ? Math.min(100, (value/max)*100) : 0;
+  return (
+    <div className="rounded-full overflow-hidden" style={{background:bg, height}}>
+      <div className="h-full rounded-full transition-all duration-700" style={{width:`${pct}%`,background:color}}/>
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════
+   AWARD / COMPLAINT / REMOVE MODALS
+══════════════════════════════════════════ */
+function AwardModal({ person, type, onConfirm, onClose }) {
+  const [reason, setReason] = useState("");
+  const [amount, setAmount] = useState(1);
+  const isStar = type==="star";
+  const ok = reason.trim().length>0;
+  return (
+    <Modal onClose={onClose} glowColor={isStar?"rgba(251,191,36,0.2)":"rgba(239,68,68,0.2)"}>
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{background:isStar?"rgba(251,191,36,0.15)":"rgba(239,68,68,0.15)"}}>{isStar?"⭐":"❌"}</div>
+        <div><div className="font-extrabold text-white text-lg">{isStar?"Give Stars":"Give X Marks"}</div><div className="text-white/40 text-sm">to {person.avatar} {person.name}</div></div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <label className="block text-xs font-black text-white/50 mb-2 uppercase tracking-widest">What did {person.name} do?</label>
+      <textarea autoFocus value={reason} onChange={e=>setReason(e.target.value)}
+        placeholder={isStar?`e.g. "Finished all homework without being asked"`:`e.g. "Refused to clean their room"`}
+        rows={3} className="w-full rounded-2xl px-4 py-3 font-semibold text-sm resize-none mb-5"
+        style={{background:"rgba(255,255,255,0.07)",border:`1px solid ${isStar?"rgba(251,191,36,0.3)":"rgba(239,68,68,0.3)"}`,outline:"none",color:"white"}}/>
+      <label className="block text-xs font-black text-white/50 mb-3 uppercase tracking-widest">How many {isStar?"⭐ stars":"❌ X marks"}?</label>
+      <div className="flex items-center gap-4 mb-5">
+        <Stepper value={amount} onChange={setAmount}/>
+        <div className="flex-1 rounded-2xl px-3 py-2 text-xl flex items-center justify-center flex-wrap gap-0.5 min-h-[48px]"
+          style={{background:isStar?"rgba(251,191,36,0.08)":"rgba(239,68,68,0.08)",border:`1px solid ${isStar?"rgba(251,191,36,0.15)":"rgba(239,68,68,0.15)"}`}}>
+          {Array.from({length:Math.min(amount,10)}).map((_,i)=><span key={i}>{isStar?"⭐":"❌"}</span>)}
+          {amount>10&&<span className="text-white/50 text-sm ml-1">×{amount}</span>}
+        </div>
+      </div>
+      {ok&&<div className="rounded-2xl px-4 py-3 mb-4 text-sm text-white/60" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.07)"}}>
+        📋 For <span className="text-white/80 font-bold">"{reason.trim()}"</span> → <span className="font-black" style={{color:isStar?"#fbbf24":"#f87171"}}>{amount} {isStar?`star${amount>1?"s":""}`:  `X${amount>1?"s":""}`}</span>
+      </div>}
+      <button onClick={()=>ok&&onConfirm(reason.trim(),amount)} className="w-full py-3 rounded-2xl font-black text-lg btn-press"
+        style={{background:ok?isStar?"linear-gradient(135deg,#f59e0b,#d97706)":"linear-gradient(135deg,#ef4444,#dc2626)":"rgba(255,255,255,0.07)",opacity:ok?1:0.4,cursor:ok?"pointer":"not-allowed",boxShadow:ok?isStar?"0 4px 24px rgba(245,158,11,0.4)":"0 4px 24px rgba(239,68,68,0.4)":"none"}}>
+        {isStar?`⭐ Award ${amount} Star${amount>1?"s":""}` : `❌ Give ${amount} X Mark${amount>1?"s":""}`}
+      </button>
+      {!ok&&<p className="text-center text-xs text-white/25 mt-2">Write what happened first ↑</p>}
+    </Modal>
+  );
+}
+function ComplaintModal({ person, onSubmit, onClose }) {
+  const [text, setText] = useState("");
+  const [photo, setPhoto] = useState(null);
+  const [photoName, setPhotoName] = useState("");
+  const fileInputRef = useRef(null);
+  const ok = text.trim().length>2;
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { alert("Photo must be under 5MB."); return; }
+    setPhotoName(file.name);
+    const reader = new FileReader();
+    reader.onload = (ev) => setPhoto(ev.target.result);
+    reader.readAsDataURL(file);
+  };
+
+  return (
+    <Modal onClose={onClose} glowColor="rgba(99,102,241,0.2)">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{background:"rgba(99,102,241,0.15)"}}>📝</div>
+        <div><div className="font-extrabold text-white text-lg">Write a Complaint</div><div className="text-white/40 text-sm">from {person.avatar} {person.name} — sent to parents</div></div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <label className="block text-xs font-black text-white/50 mb-2 uppercase tracking-widest">What do you want to say?</label>
+      <textarea autoFocus value={text} onChange={e=>setText(e.target.value)}
+        placeholder={`e.g. "I think the X from Tuesday was unfair because..."`}
+        rows={4} className="w-full rounded-2xl px-4 py-3 font-semibold text-sm resize-none mb-4"
+        style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(99,102,241,0.3)",outline:"none",color:"white"}}/>
+
+      {/* Photo upload */}
+      <label className="block text-xs font-black text-white/50 mb-2 uppercase tracking-widest">📎 Attach Photo <span className="normal-case font-semibold text-white/25">(optional)</span></label>
+      <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoChange} style={{display:"none"}}/>
+      {!photo ? (
+        <button onClick={()=>fileInputRef.current.click()} className="w-full py-2.5 rounded-2xl text-sm font-bold btn-press mb-4 flex items-center justify-center gap-2"
+          style={{background:"rgba(255,255,255,0.05)",border:"1.5px dashed rgba(99,102,241,0.35)",color:"rgba(255,255,255,0.4)"}}>
+          📷 Upload a photo
+        </button>
+      ) : (
+        <div className="mb-4 rounded-2xl overflow-hidden relative" style={{border:"1px solid rgba(99,102,241,0.4)"}}>
+          <img src={photo} alt="Attached" style={{width:"100%",maxHeight:"180px",objectFit:"cover",display:"block"}}/>
+          <div className="flex items-center justify-between px-3 py-2" style={{background:"rgba(0,0,0,0.5)"}}>
+            <span className="text-xs text-white/60 font-semibold truncate">{photoName}</span>
+            <button onClick={()=>{setPhoto(null);setPhotoName("");if(fileInputRef.current)fileInputRef.current.value="";}}
+              className="text-xs font-black px-2 py-1 rounded-lg btn-press ml-2" style={{background:"rgba(239,68,68,0.25)",color:"#f87171"}}>
+              ✕ Remove
+            </button>
+          </div>
+        </div>
+      )}
+
+      <button onClick={()=>ok&&onSubmit(text.trim(),photo)} className="w-full py-3 rounded-2xl font-black text-lg btn-press"
+        style={{background:ok?"linear-gradient(135deg,#6366f1,#4f46e5)":"rgba(255,255,255,0.07)",opacity:ok?1:0.4,boxShadow:ok?"0 4px 20px rgba(99,102,241,0.35)":"none"}}>
+        📨 Send Complaint to Parents{photo?" 📎":""}
+      </button>
+    </Modal>
+  );
+}
+function RemoveRequestModal({ person, event, onSubmit, onClose }) {
+  const [reason, setReason] = useState("");
+  const isStar = event.type==="star";
+  const ok = reason.trim().length>2;
+  return (
+    <Modal onClose={onClose} glowColor="rgba(234,179,8,0.15)">
+      <div className="flex items-center gap-3 mb-5">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{background:"rgba(234,179,8,0.15)"}}>🙋</div>
+        <div><div className="font-extrabold text-white text-lg">Request Removal</div><div className="text-white/40 text-sm">Ask a parent to remove this entry</div></div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <div className="rounded-2xl p-3 mb-5" style={{background:isStar?"rgba(251,191,36,0.07)":"rgba(239,68,68,0.07)",border:`1px solid ${isStar?"rgba(251,191,36,0.2)":"rgba(239,68,68,0.2)"}`}}>
+        <p className="text-white/70 text-sm font-semibold">"{event.reason}"</p>
+        <p className="text-xs font-black mt-1" style={{color:isStar?"#fbbf24":"#f87171"}}>{isStar?"⭐":"❌"} {event.amount} · {event.date}</p>
+      </div>
+      <label className="block text-xs font-black text-white/50 mb-2 uppercase tracking-widest">Why should this be removed?</label>
+      <textarea autoFocus value={reason} onChange={e=>setReason(e.target.value)}
+        placeholder="Explain why this entry isn't fair or was a mistake..."
+        rows={3} className="w-full rounded-2xl px-4 py-3 font-semibold text-sm resize-none mb-6"
+        style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.12)",outline:"none",color:"white"}}/>
+      <button onClick={()=>ok&&onSubmit(reason.trim())} className="w-full py-3 rounded-2xl font-black text-lg btn-press"
+        style={{background:ok?"linear-gradient(135deg,#eab308,#ca8a04)":"rgba(255,255,255,0.07)",opacity:ok?1:0.4,boxShadow:ok?"0 4px 20px rgba(234,179,8,0.3)":"none"}}>
+        🙋 Send Request
+      </button>
+    </Modal>
+  );
+}
+function NoteModal({ person, onSubmit, onClose }) {
+  const [text, setText] = useState("");
+  const ok = text.trim().length>0;
+  return (
+    <Modal onClose={onClose}>
+      <div className="flex items-center gap-3 mb-5">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{background:"rgba(99,102,241,0.15)"}}>📌</div>
+        <div><div className="font-extrabold text-white text-lg">Add Note</div><div className="text-white/40 text-sm">Private note on {person.name}'s profile</div></div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <textarea autoFocus value={text} onChange={e=>setText(e.target.value)}
+        placeholder="e.g. Had a great attitude at grandma's house this week..."
+        rows={4} className="w-full rounded-2xl px-4 py-3 font-semibold text-sm resize-none mb-5"
+        style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(99,102,241,0.3)",outline:"none",color:"white"}}/>
+      <button onClick={()=>ok&&onSubmit(text.trim())} className="w-full py-3 rounded-2xl font-black btn-press"
+        style={{background:ok?"linear-gradient(135deg,#6366f1,#4f46e5)":"rgba(255,255,255,0.07)",opacity:ok?1:0.4}}>
+        📌 Save Note
+      </button>
+    </Modal>
+  );
+}
+function SetGoalModal({ person, onSave, onClose }) {
+  const [goal, setGoal] = useState(person.goal||10);
+  return (
+    <Modal onClose={onClose} glowColor="rgba(251,191,36,0.15)">
+      <div className="flex items-center gap-3 mb-6">
+        <span className="text-4xl">🎯</span>
+        <div><div className="font-extrabold text-white text-lg">Set Star Goal</div><div className="text-white/40 text-sm">for {person.avatar} {person.name}</div></div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <p className="text-white/50 text-sm mb-4">When {person.name} reaches this goal, they'll unlock the 🎯 Goal Crusher achievement!</p>
+      <label className="block text-xs font-black text-white/50 mb-3 uppercase tracking-widest">Star Goal: ⭐ {goal}</label>
+      <div className="mb-6"><Stepper value={goal} onChange={setGoal} min={1} max={200}/></div>
+      <button onClick={()=>onSave(goal)} className="w-full py-3 rounded-2xl font-black btn-press" style={{background:"linear-gradient(135deg,#f59e0b,#d97706)",boxShadow:"0 4px 20px rgba(245,158,11,0.3)"}}>
+        🎯 Set Goal to ⭐ {goal}
+      </button>
+    </Modal>
+  );
+}
+
+/* ══════════════════════════════════════════
+   TIMETABLE SLOT MODAL (admin)
+══════════════════════════════════════════ */
+function SlotModal({ day, existing, onSave, onClose }) {
+  const [time,    setTime]    = useState(existing?.time    || "08:00");
+  const [title,   setTitle]   = useState(existing?.title   || "");
+  const [emoji,   setEmoji]   = useState(existing?.emoji   || "📚");
+  const [colorId, setColorId] = useState(existing?.colorId || "violet");
+  const ok = title.trim().length > 0 && time;
+  return (
+    <Modal onClose={onClose} glowColor="rgba(56,189,248,0.15)">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style={{background:"rgba(56,189,248,0.15)"}}>🗓️</div>
+        <div>
+          <div className="font-extrabold text-white text-lg">{existing?"Edit Slot":"Add Slot"}</div>
+          <div className="text-white/40 text-sm">{DAY_FULL[day]}</div>
+        </div>
+        <button onClick={onClose} className="ml-auto text-white/30 hover:text-white text-3xl leading-none">×</button>
+      </div>
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs font-black text-white/50 mb-1 uppercase tracking-widest">Time</label>
+            <input type="time" value={time} onChange={e=>setTime(e.target.value)}
+              className="w-full rounded-xl px-3 py-2.5 font-bold text-white text-sm"
+              style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.14)",outline:"none",colorScheme:"dark"}}/>
+          </div>
+          <div>
+            <label className="block text-xs font-black text-white/50 mb-1 uppercase tracking-widest">Emoji</label>
+            <div className="flex flex-wrap gap-1 max-h-20 overflow-y-auto rounded-xl p-1.5" style={{background:"rgba(255,255,255,0.05)"}}>
+              {SLOT_EMOJIS.map(e=>(
+                <button key={e} onClick={()=>setEmoji(e)} className="w-8 h-8 rounded-lg text-lg btn-press flex items-center justify-center"
+                  style={{background:emoji===e?"rgba(255,255,255,0.2)":"transparent",border:`1.5px solid ${emoji===e?"rgba(255,255,255,0.4)":"transparent"}`}}>
+                  {e}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div>
+          <label className="block text-xs font-black text-white/50 mb-1 uppercase tracking-widest">Activity Name</label>
+          <input autoFocus value={title} onChange={e=>setTitle(e.target.value)} placeholder="e.g. Homework time"
+            className="w-full rounded-xl px-4 py-2.5 font-bold text-white text-sm"
+            style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.12)",outline:"none"}}/>
+        </div>
+        <div>
+          <label className="block text-xs font-black text-white/50 mb-2 uppercase tracking-widest">Category</label>
+          <div className="grid grid-cols-3 gap-1.5">
+            {SLOT_COLORS.map(c=>(
+              <button key={c.id} onClick={()=>setColorId(c.id)} className="px-2 py-2 rounded-xl text-xs font-black btn-press flex items-center gap-1.5"
+                style={{background:colorId===c.id?c.bg:"rgba(255,255,255,0.04)",border:`1.5px solid ${colorId===c.id?c.border:"transparent"}`,color:colorId===c.id?c.text:"rgba(255,255,255,0.4)"}}>
+                <span style={{width:8,height:8,borderRadius:"50%",background:c.dot,display:"inline-block",flexShrink:0}}/>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button onClick={()=>ok&&onSave({time,title:title.trim(),emoji,colorId})} className="w-full py-3 rounded-2xl font-black text-lg btn-press"
+          style={{background:ok?"linear-gradient(135deg,#38bdf8,#0284c7)":"rgba(255,255,255,0.07)",opacity:ok?1:0.4,boxShadow:ok?"0 4px 20px rgba(56,189,248,0.3)":"none"}}>
+          {existing?"💾 Save Changes":"➕ Add Slot"}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+/* ══════════════════════════════════════════
+   TIMETABLE VIEW (public read + admin edit)
+══════════════════════════════════════════ */
+function TimetableView({ timetable, adminUnlocked, onUpdateTimetable, showToast }) {
+  const [activeDay,  setActiveDay]  = useState(todayDayKey());
+  const [slotModal,  setSlotModal]  = useState(null); // null | {day, existing?}
+
+  const slots = useMemo(()=>sortSlots(timetable[activeDay]||[]),[timetable,activeDay]);
+  const today = todayDayKey();
+
+  const saveSlot = useCallback((data, existing) => {
+    const day = slotModal.day;
+    onUpdateTimetable(prev => {
+      const daySlots = prev[day] || [];
+      const updated = existing
+        ? daySlots.map(s => s.id===existing.id ? {...s,...data} : s)
+        : [...daySlots, {id:`s${uid()}`,...data}];
+      return {...prev, [day]: updated};
+    });
+    setSlotModal(null);
+    showToast(existing ? "Slot updated! 🗓️" : "Slot added! ✅");
+  },[slotModal,onUpdateTimetable,showToast]);
+
+  const deleteSlot = useCallback((day, slotId) => {
+    onUpdateTimetable(prev => ({...prev, [day]: (prev[day]||[]).filter(s=>s.id!==slotId)}));
+    showToast("Slot removed.","info");
+  },[onUpdateTimetable,showToast]);
+
+  return (
+    <div className="slide-in">
+      {/* Header */}
+      <div className="flex items-center gap-3 mb-6">
+        <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.8rem",fontWeight:800,background:"linear-gradient(135deg,#38bdf8,#818cf8)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>
+          🗓️ Timetable
+        </h1>
+        {adminUnlocked&&(
+          <button onClick={()=>setSlotModal({day:activeDay})} className="ml-auto px-4 py-2 rounded-2xl font-black text-sm btn-press"
+            style={{background:"linear-gradient(135deg,#38bdf8,#0284c7)",boxShadow:"0 3px 14px rgba(56,189,248,0.3)"}}>
+            + Add Slot
+          </button>
+        )}
+      </div>
+
+      {/* Day selector */}
+      <div className="flex gap-1.5 mb-5 overflow-x-auto pb-1" style={{scrollbarWidth:"none"}}>
+        {DAYS.map(d=>{
+          const isToday = d===today;
+          const isActive = d===activeDay;
+          const daySlots = timetable[d]||[];
+          return (
+            <button key={d} onClick={()=>setActiveDay(d)}
+              className="flex-shrink-0 rounded-2xl px-3 py-2.5 text-center btn-press transition-all"
+              style={{
+                minWidth:"3.5rem",
+                background:isActive?"rgba(56,189,248,0.18)":"rgba(255,255,255,0.04)",
+                border:`1.5px solid ${isActive?"rgba(56,189,248,0.5)":isToday?"rgba(251,191,36,0.4)":"rgba(255,255,255,0.08)"}`,
+              }}>
+              <div className="text-xs font-black" style={{color:isActive?"#38bdf8":isToday?"#fbbf24":"rgba(255,255,255,0.5)"}}>{d}</div>
+              {isToday&&<div className="w-1.5 h-1.5 rounded-full mx-auto mt-0.5" style={{background:"#fbbf24"}}/>}
+              {!isToday&&<div className="text-xs text-white/20 mt-0.5">{daySlots.length}</div>}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Day label */}
+      <div className="flex items-center gap-3 mb-4">
+        <div>
+          <span style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.3rem",fontWeight:800,color:"#e2e8f0"}}>{DAY_FULL[activeDay]}</span>
+          {activeDay===today&&<span className="ml-2 px-2.5 py-0.5 rounded-full text-xs font-black" style={{background:"rgba(251,191,36,0.18)",color:"#fbbf24"}}>Today</span>}
+        </div>
+        <div className="ml-auto text-xs text-white/30 font-semibold">{slots.length} activities</div>
+      </div>
+
+      {/* Slots */}
+      {slots.length===0?(
+        <div className="rounded-3xl py-16 text-center" style={{background:"rgba(255,255,255,0.03)",border:"1px dashed rgba(255,255,255,0.1)"}}>
+          <div className="text-5xl mb-3">📋</div>
+          <p className="text-white/30 font-bold">No activities yet for {DAY_FULL[activeDay]}.</p>
+          {adminUnlocked&&<button onClick={()=>setSlotModal({day:activeDay})} className="mt-4 px-5 py-2.5 rounded-2xl font-black text-sm btn-press" style={{background:"rgba(56,189,248,0.15)",color:"#38bdf8",border:"1px solid rgba(56,189,248,0.3)"}}>+ Add first slot</button>}
+        </div>
+      ):(
+        <div className="space-y-2 day-slots-fade">
+          {slots.map((slot, idx) => {
+            const col = colorById(slot.colorId);
+            const nextSlot = slots[idx+1];
+            return (
+              <div key={slot.id}>
+                <div className="flex items-center gap-3 rounded-2xl px-4 py-3" style={{background:col.bg,border:`1px solid ${col.border}`}}>
+                  {/* Time */}
+                  <div className="text-center flex-shrink-0" style={{minWidth:"3.2rem"}}>
+                    <div className="font-black text-xs" style={{color:col.text}}>{fmt12(slot.time)}</div>
+                  </div>
+                  {/* Color bar */}
+                  <div className="w-px self-stretch rounded-full flex-shrink-0" style={{background:col.dot,opacity:0.6}}/>
+                  {/* Emoji + title */}
+                  <div className="text-xl flex-shrink-0">{slot.emoji}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-extrabold text-white text-sm truncate">{slot.title}</div>
+                    <div className="text-xs font-semibold mt-0.5" style={{color:col.text,opacity:0.7}}>{col.label}</div>
+                  </div>
+                  {/* Admin controls */}
+                  {adminUnlocked&&(
+                    <div className="flex gap-1 flex-shrink-0">
+                      <button onClick={()=>setSlotModal({day:activeDay,existing:slot})} className="w-8 h-8 rounded-lg btn-press flex items-center justify-center text-sm" style={{background:"rgba(255,255,255,0.08)"}}>✏️</button>
+                      <button onClick={()=>deleteSlot(activeDay,slot.id)} className="w-8 h-8 rounded-lg btn-press flex items-center justify-center text-sm" style={{background:"rgba(239,68,68,0.1)",color:"rgba(239,68,68,0.6)"}}>🗑️</button>
+                    </div>
+                  )}
+                </div>
+                {/* Duration gap indicator */}
+                {nextSlot&&(()=>{
+                  const [h1,m1]=slot.time.split(":").map(Number);
+                  const [h2,m2]=nextSlot.time.split(":").map(Number);
+                  const gap = (h2*60+m2)-(h1*60+m1);
+                  if(gap<=0||gap>240) return null;
+                  return (
+                    <div className="flex items-center gap-2 px-6 py-0.5">
+                      <div className="flex-1 h-px" style={{background:"rgba(255,255,255,0.05)"}}/>
+                      <span className="text-xs text-white/20 font-semibold">{gap}min</span>
+                      <div className="flex-1 h-px" style={{background:"rgba(255,255,255,0.05)"}}/>
+                    </div>
+                  );
+                })()}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Legend */}
+      <div className="mt-6 flex flex-wrap gap-2">
+        {SLOT_COLORS.map(c=>(
+          <div key={c.id} className="flex items-center gap-1.5 px-2.5 py-1 rounded-full" style={{background:c.bg,border:`1px solid ${c.border}`}}>
+            <span style={{width:6,height:6,borderRadius:"50%",background:c.dot,display:"inline-block"}}/>
+            <span className="text-xs font-bold" style={{color:c.text}}>{c.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {slotModal&&(
+        <SlotModal
+          day={slotModal.day}
+          existing={slotModal.existing||null}
+          onSave={(data)=>saveSlot(data,slotModal.existing||null)}
+          onClose={()=>setSlotModal(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════
+   MAIN APP
+══════════════════════════════════════════ */
+function App() {
+  const [people,     setPeople]     = useState([]);
+  const [timetable,  setTimetable]  = useState(DEFAULT_TIMETABLE);
+  const [complaints, setComplaints] = useState([]);
+  const [requests,   setRequests]   = useState([]);
+
+  const [view,             setView]             = useState("home");
+  const [selectedPersonId, setSelectedPersonId] = useState(null);
+  const [adminUnlocked,    setAdminUnlocked]    = useState(false);
+  const [pwInput,  setPwInput]   = useState("");
+  const [pwError,  setPwError]   = useState("");
+  const [adminTab, setAdminTab]  = useState("kids");
+
+  /* ── Brute-force state ── */
+  const [bfState, setBfState] = useState(()=>{
+    try{const r=localStorage.getItem('sc-bf');return r?JSON.parse(r):{attempts:0,lockedUntil:0};}catch{return{attempts:0,lockedUntil:0};}
+  });
+  const [lockTimer, setLockTimer] = useState(0);
+
+  /* ── Session timeout ── */
+  const sessionTimerRef = useRef(null);
+  const SESSION_MS = 30*60*1000;
+
+  /* ── Password change ── */
+  const [pwOld,  setPwOld]  = useState("");
+  const [pwNew,  setPwNew]  = useState("");
+  const [pwConf, setPwConf] = useState("");
+  const [pwChgError, setPwChgError] = useState("");
+  const [pwChgOk, setPwChgOk] = useState(false);
+  const [showOld,  setShowOld]  = useState(false);
+  const [showNew,  setShowNew]  = useState(false);
+  const [showConf, setShowConf] = useState(false);
+
+  /* ── Vercel KV config ── */
+  const [kvUrl,   setKvUrl]   = useState(()=>localStorage.getItem('sc-kv-url')||'');
+  const [kvToken, setKvToken] = useState(()=>localStorage.getItem('sc-kv-token')||'');
+  const [kvTest,  setKvTest]  = useState('idle'); // idle|testing|ok|error
+
+  const [showAddPerson, setShowAddPerson] = useState(false);
+  const [newName,   setNewName]   = useState("");
+  const [newAvatar, setNewAvatar] = useState("🦁");
+  const [newBg,     setNewBg]     = useState(BG_COLORS[0]);
+
+  const [awardModal,    setAwardModal]     = useState(null);
+  const [complaintModal,setComplaintModal] = useState(null);
+  const [removeModal,   setRemoveModal]    = useState(null);
+  const [noteModal,     setNoteModal]      = useState(null);
+  const [goalModal,     setGoalModal]      = useState(null);
+
+  const [confetti,    setConfetti]   = useState(false);
+  const [starBurst,   setStarBurst]  = useState(false);
+  const [achievToast, setAchievToast]= useState(null);
+  const [toast,       setToast]      = useState(null);
+
+  const [histFilter, setHistFilter] = useState("all");
+  const [histSearch, setHistSearch] = useState("");
+  const [profileTab, setProfileTab] = useState("history");
+  const [expandedKidHistory, setExpandedKidHistory] = useState(new Set());
+
+  /* ── persistence ── */
+  useEffect(()=>{
+    async function load() {
+      try {
+        const r = await window.storage.get("starchart-v5");
+        if (r) {
+          const d = JSON.parse(r.value);
+          setPeople(d.people||[]);
+          setTimetable(d.timetable||DEFAULT_TIMETABLE);
+          setComplaints(d.complaints||[]);
+          setRequests(d.requests||[]);
+        }
+      } catch { /* fresh start */ }
+    }
+    load();
+  },[]);
+
+  const saveAll = useCallback(async (p,tt,c,req) => {
+    try {
+      await window.storage.set("starchart-v5", JSON.stringify({people:p,timetable:tt,complaints:c,requests:req}));
+    } catch(e) { console.warn("Storage save failed:", e); }
+  },[]);
+
+  /* ── timetable updater ── */
+  const handleUpdateTimetable = useCallback((updaterFn) => {
+    setPeople(p=>{ setComplaints(c=>{ setRequests(req=>{
+      setTimetable(prev=>{
+        const next = updaterFn(prev);
+        saveAll(p,next,c,req);
+        return next;
+      });
+      return req;
+    }); return c; }); return p; });
+  },[saveAll]);
+
+  /* ── helpers ── */
+  const showToast = useCallback((msg,type="success")=>{
+    setToast({msg,type}); setTimeout(()=>setToast(null),2800);
+  },[]);
+  const triggerStar = useCallback(()=>{
+    setStarBurst(true); setConfetti(true);
+    setTimeout(()=>{ setStarBurst(false); setConfetti(false); },1700);
+  },[]);
+  const applyAward = useCallback((updated, original) => {
+    const newlyUnlocked = ACHIEVEMENTS.filter(a=>
+      !original.achievements?.includes(a.id) && updated.achievements.includes(a.id)
+    );
+    if (newlyUnlocked.length) {
+      setAchievToast(newlyUnlocked[0]);
+      if (newlyUnlocked.length>1) setTimeout(()=>setAchievToast(newlyUnlocked[1]),3800);
+    }
+  },[]);
+
+  /* ── award ── */
+  const handleAward = useCallback((personId,type,reason,amount) => {
+    setPeople(prev => {
+      const original = prev.find(p=>p.id===personId);
+      const newPeople = prev.map(p=>{
+        if (p.id!==personId) return p;
+        const updated = {
+          ...p,
+          stars: type==="star"?p.stars+amount:p.stars,
+          xs:    type==="x"   ?p.xs+amount   :p.xs,
+          history:[{id:uid(),type,reason,amount,date:dateStr(),time:timeStr()},...p.history],
+        };
+        updated.achievements = checkAchievements(updated);
+        updated.streak = calcStreak(updated.history);
+        return updated;
+      });
+      setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{ saveAll(newPeople,tt,c,req); return req; }); return c; }); return tt; });
+      const updated = newPeople.find(p=>p.id===personId);
+      applyAward(updated, original);
+      if (type==="star") { triggerStar(); showToast(`⭐ ${amount} star${amount>1?"s":""} awarded to ${original?.name}!`); }
+      else showToast(`❌ ${amount} X mark${amount>1?"s":""} given.`,"warn");
+      return newPeople;
+    });
+    setAwardModal(null);
+  },[saveAll,applyAward,triggerStar,showToast]);
+
+  /* ── remove entry ── */
+  const removeEntry = useCallback((personId,eventId) => {
+    setPeople(prevPeople=>{
+      setRequests(prevReqs=>{
+        setTimetable(tt=>{ setComplaints(c=>{
+          const newPeople = prevPeople.map(p=>{
+            if (p.id!==personId) return p;
+            const ev = p.history.find(h=>h.id===eventId);
+            if (!ev) return p;
+            const updated = {
+              ...p,
+              stars: ev.type==="star"?Math.max(0,p.stars-ev.amount):p.stars,
+              xs:    ev.type==="x"   ?Math.max(0,p.xs-ev.amount)   :p.xs,
+              history: p.history.filter(h=>h.id!==eventId),
+            };
+            updated.achievements = checkAchievements(updated);
+            updated.streak = calcStreak(updated.history);
+            return updated;
+          });
+          const newReqs = prevReqs.map(r=>r.eventId===eventId?{...r,status:"approved"}:r);
+          setPeople(newPeople);
+          setRequests(newReqs);
+          saveAll(newPeople,tt,c,newReqs);
+          showToast("Entry removed.","info");
+          return c;
+        }); return tt; });
+        return prevReqs;
+      });
+      return prevPeople;
+    });
+  },[saveAll,showToast]);
+
+  /* ── complaints ── */
+  const submitComplaint = useCallback((personId,text,photo) => {
+    setPeople(p=>{ setTimetable(tt=>{ setRequests(req=>{
+      setComplaints(prev=>{
+        const c = [{id:uid(),personId,text,photo:photo||null,date:dateStr(),time:timeStr(),status:"pending"},...prev];
+        saveAll(p,tt,c,req);
+        return c;
+      });
+      return req;
+    }); return tt; }); return p; });
+    setComplaintModal(null);
+    showToast("📨 Complaint sent to parents!");
+  },[saveAll,showToast]);
+
+  /* ── removal requests ── */
+  const submitRemoveRequest = useCallback((personId,event,reason) => {
+    if (requests.find(r=>r.eventId===event.id&&r.status==="pending")) {
+      showToast("A request for this is already pending.","info"); setRemoveModal(null); return;
+    }
+    setPeople(p=>{ setTimetable(tt=>{ setComplaints(c=>{
+      setRequests(prev=>{
+        const req = [{id:uid(),personId,eventId:event.id,eventSnapshot:{...event},reason,date:dateStr(),time:timeStr(),status:"pending"},...prev];
+        saveAll(p,tt,c,req);
+        return req;
+      });
+      return c;
+    }); return tt; }); return p; });
+    setRemoveModal(null);
+    showToast("🙋 Removal request sent!");
+  },[requests,saveAll,showToast]);
+
+  const approveRequest = useCallback((reqId) => {
+    const req = requests.find(r=>r.id===reqId);
+    if (!req) return;
+    removeEntry(req.personId,req.eventId);
+    showToast("✅ Request approved — entry removed.");
+  },[requests,removeEntry,showToast]);
+
+  const denyRequest = useCallback((reqId) => {
+    setPeople(p=>{ setTimetable(tt=>{ setComplaints(c=>{
+      setRequests(prev=>{
+        const req = prev.map(r=>r.id===reqId?{...r,status:"denied"}:r);
+        saveAll(p,tt,c,req);
+        return req;
+      });
+      return c;
+    }); return tt; }); return p; });
+    showToast("Request denied.","warn");
+  },[saveAll,showToast]);
+
+  /* ── complaints admin ── */
+  const markSeen = useCallback((id) => {
+    setPeople(p=>{ setTimetable(tt=>{ setRequests(req=>{
+      setComplaints(prev=>{
+        const c = prev.map(x=>x.id===id?{...x,status:"seen"}:x);
+        saveAll(p,tt,c,req);
+        return c;
+      });
+      return req;
+    }); return tt; }); return p; });
+  },[saveAll]);
+  const deleteComplaint = useCallback((id) => {
+    setPeople(p=>{ setTimetable(tt=>{ setRequests(req=>{
+      setComplaints(prev=>{
+        const c = prev.filter(x=>x.id!==id);
+        saveAll(p,tt,c,req);
+        return c;
+      });
+      return req;
+    }); return tt; }); return p; });
+  },[saveAll]);
+
+  /* ── people CRUD ── */
+  const addPerson = useCallback(() => {
+    if (!newName.trim()) return;
+    const person = {id:uid(),name:newName.trim(),avatar:newAvatar,bg:newBg,stars:0,xs:0,history:[],achievements:[],notes:[],goal:0,streak:0};
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=[...prev,person]; saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+    setNewName(""); setNewAvatar("🦁"); setNewBg(BG_COLORS[0]); setShowAddPerson(false);
+    showToast(`${person.name} added! 🎉`);
+  },[newName,newAvatar,newBg,saveAll,showToast]);
+
+  const removePerson = useCallback((id) => {
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=prev.filter(x=>x.id!==id); saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+    if (selectedPersonId===id) setView("kids");
+    showToast("Person removed.","info");
+  },[selectedPersonId,saveAll,showToast]);
+
+  const resetPerson = useCallback((id) => {
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=prev.map(x=>x.id!==id?x:{...x,stars:0,xs:0,history:[],achievements:[],streak:0}); saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+    showToast("Scores reset.","info");
+  },[saveAll,showToast]);
+
+  const setGoal = useCallback((personId,goal) => {
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=prev.map(x=>{ if(x.id!==personId)return x; const u={...x,goal}; u.achievements=checkAchievements(u); return u; }); saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+    setGoalModal(null);
+    showToast(`🎯 Goal set to ⭐ ${goal}!`);
+  },[saveAll,showToast]);
+
+  const addNote = useCallback((personId,text) => {
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=prev.map(x=>x.id!==personId?x:{...x,notes:[{id:uid(),text,date:dateStr()},...(x.notes||[])]}); saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+    setNoteModal(null);
+    showToast("📌 Note saved!");
+  },[saveAll,showToast]);
+
+  const deleteNote = useCallback((personId,noteId) => {
+    setTimetable(tt=>{ setComplaints(c=>{ setRequests(req=>{
+      setPeople(prev=>{ const p=prev.map(x=>x.id!==personId?x:{...x,notes:(x.notes||[]).filter(n=>n.id!==noteId)}); saveAll(p,tt,c,req); return p; });
+      return req;
+    }); return c; }); return tt; });
+  },[saveAll]);
+
+  /* ── Lock timer countdown ── */
+  useEffect(()=>{
+    if(bfState.lockedUntil<=Date.now()){setLockTimer(0);return;}
+    const iv=setInterval(()=>{
+      const rem=Math.max(0,Math.ceil((bfState.lockedUntil-Date.now())/1000));
+      setLockTimer(rem);
+      if(rem<=0)clearInterval(iv);
+    },1000);
+    setLockTimer(Math.max(0,Math.ceil((bfState.lockedUntil-Date.now())/1000)));
+    return()=>clearInterval(iv);
+  },[bfState.lockedUntil]);
+
+  /* ── Session timeout ── */
+  const resetSession=useCallback(()=>{
+    if(sessionTimerRef.current)clearTimeout(sessionTimerRef.current);
+    sessionTimerRef.current=setTimeout(()=>{
+      setAdminUnlocked(false);setView("admin-login");
+      showToast&&showToast("Session expired — please log in again.","warn");
+    },SESSION_MS);
+  },[SESSION_MS]);
+
+  useEffect(()=>{
+    if(!adminUnlocked)return;
+    const events=['click','keypress','mousemove','touchstart'];
+    const handler=()=>resetSession();
+    events.forEach(e=>document.addEventListener(e,handler,{passive:true}));
+    resetSession();
+    return()=>{
+      events.forEach(e=>document.removeEventListener(e,handler));
+      if(sessionTimerRef.current)clearTimeout(sessionTimerRef.current);
+    };
+  },[adminUnlocked,resetSession]);
+
+  const handleLogout=useCallback(()=>{
+    setAdminUnlocked(false);setView("home");setPwInput("");setPwError("");
+    if(sessionTimerRef.current)clearTimeout(sessionTimerRef.current);
+  },[]);
+
+  const unlockAdmin=useCallback(async()=>{
+    if(bfState.lockedUntil>Date.now())return;
+    let storedHash=localStorage.getItem('sc-pw-hash');
+    if(!storedHash){storedHash=await sha256(DEFAULT_PASSWORD);localStorage.setItem('sc-pw-hash',storedHash);}
+    const inputHash=await sha256(pwInput);
+    if(inputHash===storedHash){
+      setAdminUnlocked(true);setView("admin");setAdminTab("kids");setPwInput("");setPwError("");
+      const nb={attempts:0,lockedUntil:0};setBfState(nb);localStorage.setItem('sc-bf',JSON.stringify(nb));
+    }else{
+      const attempts=bfState.attempts+1;
+      const lockedUntil=attempts>=5?Date.now()+15*60*1000:0;
+      const nb={attempts,lockedUntil};setBfState(nb);localStorage.setItem('sc-bf',JSON.stringify(nb));
+      setPwError(attempts>=5?"🔒 Too many attempts. Locked for 15 minutes.":`❌ Wrong password — ${5-attempts} attempt${5-attempts!==1?"s":""} remaining.`);
+      setPwInput("");
+    }
+  },[pwInput,bfState]);
+
+  /* ── Password change ── */
+  function pwStrength(pw){
+    if(!pw)return 0;let s=0;
+    if(pw.length>=8)s++;if(pw.length>=12)s++;
+    if(/[A-Z]/.test(pw))s++;if(/[0-9]/.test(pw))s++;if(/[^A-Za-z0-9]/.test(pw))s++;
+    return s;
+  }
+  const handlePasswordChange=useCallback(async()=>{
+    if(pwNew.length<8){setPwChgError("Password must be at least 8 characters.");return;}
+    if(pwNew!==pwConf){setPwChgError("New passwords don't match.");return;}
+    let storedHash=localStorage.getItem('sc-pw-hash');
+    if(!storedHash){storedHash=await sha256(DEFAULT_PASSWORD);localStorage.setItem('sc-pw-hash',storedHash);}
+    const oldHash=await sha256(pwOld);
+    if(oldHash!==storedHash){setPwChgError("Current password is incorrect.");return;}
+    const newHash=await sha256(pwNew);
+    localStorage.setItem('sc-pw-hash',newHash);
+    setPwChgError("");setPwChgOk(true);setPwOld("");setPwNew("");setPwConf("");
+    setTimeout(()=>setPwChgOk(false),4000);
+  },[pwOld,pwNew,pwConf]);
+
+  /* ── Vercel KV ── */
+  const saveKvConfig=useCallback(()=>{
+    localStorage.setItem('sc-kv-url',kvUrl.trim());
+    localStorage.setItem('sc-kv-token',kvToken.trim());
+    window.storage.reloadKvConfig();
+    showToast("✅ Vercel KV saved! Data will now sync.");
+  },[kvUrl,kvToken]);
+  const testKvConnection=useCallback(async()=>{
+    setKvTest('testing');
+    const ok=await window.storage.testKv(kvUrl.trim(),kvToken.trim());
+    setKvTest(ok?'ok':'error');
+    setTimeout(()=>setKvTest('idle'),4000);
+  },[kvUrl,kvToken]);
+
+  const toggleKidHistory = useCallback((id) => {
+    setExpandedKidHistory(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  },[]);
+
+  const openProfile = useCallback((id) => {
+    setSelectedPersonId(id); setView("profile"); setProfileTab("history"); setHistFilter("all"); setHistSearch("");
+  },[]);
+
+  /* ── derived ── */
+  const selectedPerson = useMemo(()=>people.find(p=>p.id===selectedPersonId),[people,selectedPersonId]);
+  const pendingCount   = useMemo(()=>
+    complaints.filter(c=>c.status==="pending").length +
+    requests.filter(r=>r.status==="pending").length,
+  [complaints,requests]);
+  const leaderboard    = useMemo(()=>[...people].sort((a,b)=>b.stars-a.stars),[people]);
+  const filteredHistory = useMemo(()=>{
+    if (!selectedPerson) return [];
+    return selectedPerson.history.filter(h=>{
+      if (histFilter!=="all"&&h.type!==histFilter) return false;
+      if (histSearch&&!h.reason.toLowerCase().includes(histSearch.toLowerCase())) return false;
+      return true;
+    });
+  },[selectedPerson,histFilter,histSearch]);
+
+  const navItems = [
+    {id:"home",       label:"🏠", tip:"Home"},
+    {id:"leaderboard",label:"🏆", tip:"Leaderboard"},
+    {id:"kids",       label:"👧", tip:"Kids"},
+    {id:"timetable",  label:"🗓️", tip:"Timetable"},
+    {id:adminUnlocked?"admin":"admin-login", label:"🛡️", tip:adminUnlocked?`Admin${pendingCount>0?` (${pendingCount})`:""}` :"Login"},
+  ];
+  const activeNav = (id) => {
+    if (id==="home") return view==="home";
+    if (id==="leaderboard") return view==="leaderboard";
+    if (id==="kids") return view==="kids"||view==="profile";
+    if (id==="timetable") return view==="timetable";
+    return view==="admin"||view==="admin-login";
+  };
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap');
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Nunito',sans-serif;background:#0d0820;min-height:100vh;}
+        @keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(900deg);opacity:0;}}
+        @keyframes slideIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+        @keyframes starPop{0%{transform:scale(0.5);opacity:1;}50%{transform:scale(1.3);}100%{transform:scale(2);opacity:0;}}
+        @keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(251,191,36,0.25);}50%{box-shadow:0 0 35px rgba(251,191,36,0.6);}}
+        @keyframes fadeSlideIn{from{opacity:0;transform:translateX(8px);}to{opacity:1;transform:translateX(0);}}
+        .card-hover{transition:transform 0.2s,box-shadow 0.2s;}
+        .card-hover:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+        .btn-press{transition:transform 0.1s;cursor:pointer;}
+        .btn-press:active{transform:scale(0.94)!important;}
+        .star-glow{animation:pulseGlow 2.5s infinite;}
+        .slide-in{animation:slideIn 0.35s ease-out;}
+        .day-slots-fade{animation:fadeSlideIn 0.25s ease-out;}
+        .tab-active{position:relative;}
+        .tab-active::after{content:"";position:absolute;bottom:-1px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,#fbbf24,#f472b6);border-radius:2px;}
+        ::-webkit-scrollbar{width:4px;}
+        ::-webkit-scrollbar-track{background:rgba(255,255,255,0.02);}
+        ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:2px;}
+        textarea,input,select{font-family:'Nunito',sans-serif;}
+        input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1);}
+      `}</style>
+
+      {/* Background blobs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] rounded-full blur-3xl opacity-15" style={{background:"radial-gradient(circle,#7c3aed,transparent)"}}/>
+        <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-12" style={{background:"radial-gradient(circle,#ec4899,transparent)"}}/>
+        <div className="absolute top-1/2 left-0 w-72 h-72 rounded-full blur-3xl opacity-8" style={{background:"radial-gradient(circle,#f59e0b,transparent)"}}/>
+        <div className="absolute top-1/3 right-1/4 w-60 h-60 rounded-full blur-3xl opacity-8" style={{background:"radial-gradient(circle,#10b981,transparent)"}}/>
+      </div>
+
+      <ConfettiBlast active={confetti}/>
+      <StarBurst active={starBurst}/>
+      {achievToast&&<AchievementToast achievement={achievToast} onDone={()=>setAchievToast(null)}/>}
+
+      {awardModal&&<AwardModal person={people.find(p=>p.id===awardModal.personId)} type={awardModal.type} onConfirm={(r,a)=>handleAward(awardModal.personId,awardModal.type,r,a)} onClose={()=>setAwardModal(null)}/>}
+      {complaintModal&&<ComplaintModal person={people.find(p=>p.id===complaintModal)} onSubmit={(t,photo)=>submitComplaint(complaintModal,t,photo)} onClose={()=>setComplaintModal(null)}/>}
+      {removeModal&&<RemoveRequestModal person={people.find(p=>p.id===removeModal.personId)} event={removeModal.event} onSubmit={r=>submitRemoveRequest(removeModal.personId,removeModal.event,r)} onClose={()=>setRemoveModal(null)}/>}
+      {noteModal&&<NoteModal person={people.find(p=>p.id===noteModal)} onSubmit={t=>addNote(noteModal,t)} onClose={()=>setNoteModal(null)}/>}
+      {goalModal&&<SetGoalModal person={people.find(p=>p.id===goalModal)} onSave={g=>setGoal(goalModal,g)} onClose={()=>setGoalModal(null)}/>}
+
+      {toast&&<div className="fixed bottom-6 left-1/2 z-[80] px-5 py-3 rounded-2xl font-bold text-white text-sm shadow-2xl" style={{transform:"translateX(-50%)",background:toast.type==="warn"?"linear-gradient(135deg,#ef4444,#dc2626)":toast.type==="info"?"linear-gradient(135deg,#6366f1,#4f46e5)":"linear-gradient(135deg,#10b981,#059669)",animation:"slideIn 0.3s ease-out",whiteSpace:"nowrap"}}>{toast.msg}</div>}
+
+      <div className="relative min-h-screen text-white pb-20">
+        <header className="sticky top-0 z-40 backdrop-blur-2xl border-b border-white/8" style={{background:"rgba(13,8,32,0.92)"}}>
+          <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onClick={()=>setView("home")} className="flex items-center gap-2 btn-press">
+              <span className="text-3xl">⭐</span>
+              <span style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.4rem",fontWeight:800,background:"linear-gradient(135deg,#fbbf24,#f59e0b,#ec4899)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>StarChart</span>
+            </button>
+            <nav className="flex gap-1">
+              {navItems.map(({id,label,tip})=>(
+                <button key={id} onClick={()=>setView(id)} title={tip} className={`relative px-3 py-2 rounded-xl text-lg font-bold transition-all btn-press ${activeNav(id)?"tab-active":""}`}
+                  style={{background:activeNav(id)?"rgba(255,255,255,0.09)":"transparent",color:activeNav(id)?"white":"rgba(255,255,255,0.4)"}}>
+                  {label}
+                  {id.includes("admin")&&pendingCount>0&&<span className="absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center" style={{background:"#ef4444"}}>{pendingCount}</span>}
+                </button>
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        <main className="max-w-4xl mx-auto px-4 py-8">
+
+          {/* ════ HOME ════ */}
+          {view==="home"&&(
+            <div className="slide-in">
+              <div className="text-center mb-12 pt-2">
+                <div className="text-8xl mb-4" style={{filter:"drop-shadow(0 0 30px rgba(251,191,36,0.5))"}}>⭐</div>
+                <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"3rem",fontWeight:800,background:"linear-gradient(135deg,#fbbf24,#f472b6,#a78bfa)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",lineHeight:1.1}}>StarChart</h1>
+                <p className="mt-3 text-white/40 font-semibold text-lg">Where would you like to go?</p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 max-w-2xl mx-auto">
+                <button onClick={()=>setView("kids")} className="card-hover rounded-3xl p-7 text-left relative overflow-hidden btn-press" style={{background:"rgba(251,191,36,0.07)",border:"1px solid rgba(251,191,36,0.22)"}}>
+                  <div className="absolute -right-6 -bottom-6 text-[7rem] opacity-[0.07] pointer-events-none select-none">⭐</div>
+                  <div className="text-5xl mb-4">👧👦</div>
+                  <div style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.4rem",fontWeight:800,color:"#fbbf24"}}>Kids Board</div>
+                  <p className="text-white/40 text-sm mt-1 font-semibold">Stars, X marks & complaints</p>
+                  {people.length>0&&<div className="mt-4 inline-flex px-3 py-1 rounded-full text-xs font-bold" style={{background:"rgba(251,191,36,0.15)",color:"#fbbf24"}}>{people.length} kid{people.length!==1?"s":""} tracked</div>}
+                </button>
+                <button onClick={()=>setView("timetable")} className="card-hover rounded-3xl p-7 text-left relative overflow-hidden btn-press" style={{background:"rgba(56,189,248,0.07)",border:"1px solid rgba(56,189,248,0.22)"}}>
+                  <div className="absolute -right-6 -bottom-6 text-[7rem] opacity-[0.07] pointer-events-none select-none">🗓️</div>
+                  <div className="text-5xl mb-4">🗓️</div>
+                  <div style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.4rem",fontWeight:800,color:"#38bdf8"}}>Timetable</div>
+                  <p className="text-white/40 text-sm mt-1 font-semibold">Weekly schedule for the family</p>
+                  <div className="mt-4 inline-flex px-3 py-1 rounded-full text-xs font-bold" style={{background:"rgba(56,189,248,0.15)",color:"#38bdf8"}}>Today: {DAY_FULL[todayDayKey()]}</div>
+                </button>
+                <button onClick={()=>setView("leaderboard")} className="card-hover rounded-3xl p-7 text-left relative overflow-hidden btn-press" style={{background:"rgba(16,185,129,0.07)",border:"1px solid rgba(16,185,129,0.22)"}}>
+                  <div className="absolute -right-6 -bottom-6 text-[7rem] opacity-[0.07] pointer-events-none select-none">🏆</div>
+                  <div className="text-5xl mb-4">🏆</div>
+                  <div style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.4rem",fontWeight:800,color:"#34d399"}}>Leaderboard</div>
+                  <p className="text-white/40 text-sm mt-1 font-semibold">See who's leading the star race</p>
+                </button>
+                <button onClick={()=>setView(adminUnlocked?"admin":"admin-login")} className="card-hover rounded-3xl p-7 text-left relative overflow-hidden btn-press" style={{background:"rgba(139,92,246,0.07)",border:"1px solid rgba(139,92,246,0.22)"}}>
+                  <div className="absolute -right-6 -bottom-6 text-[7rem] opacity-[0.07] pointer-events-none select-none">🛡️</div>
+                  <div className="text-5xl mb-4">{adminUnlocked?"🛡️":"🔐"}</div>
+                  <div style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.4rem",fontWeight:800,color:"#a78bfa"}}>{adminUnlocked?"Admin Panel":"Parent Login"}</div>
+                  <p className="text-white/40 text-sm mt-1 font-semibold">{adminUnlocked?"Manage kids, timetable & inbox":"Parents only — password required"}</p>
+                  {adminUnlocked&&pendingCount>0&&<div className="mt-4 inline-flex px-3 py-1 rounded-full text-xs font-bold" style={{background:"rgba(239,68,68,0.2)",color:"#f87171"}}>🔴 {pendingCount} pending</div>}
+                  {adminUnlocked&&pendingCount===0&&<div className="mt-4 inline-flex px-3 py-1 rounded-full text-xs font-bold" style={{background:"rgba(139,92,246,0.2)",color:"#a78bfa"}}>✓ Unlocked</div>}
+                </button>
+              </div>
+              {people.length>0&&(
+                <div className="mt-4 max-w-2xl mx-auto rounded-3xl p-5 flex items-center justify-around gap-2" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.07)"}}>
+                  {[
+                    {val:people.reduce((s,p)=>s+p.stars,0),label:"Stars",emoji:"⭐",color:"#fbbf24"},
+                    {val:people.reduce((s,p)=>s+p.xs,0),   label:"X Marks",emoji:"❌",color:"#f87171"},
+                    {val:people.length,                     label:"Kids",emoji:"👦",color:"#a78bfa"},
+                    {val:people.reduce((s,p)=>s+(p.achievements?.length||0),0),label:"Badges",emoji:"🏅",color:"#34d399"},
+                  ].map(({val,label,emoji,color},i,arr)=>(
+                    <div key={label} className="flex items-center gap-3">
+                      <div className="text-center">
+                        <div className="text-2xl font-black" style={{color}}>{val}</div>
+                        <div className="text-xs font-bold text-white/35 mt-0.5">{emoji} {label}</div>
+                      </div>
+                      {i<arr.length-1&&<div className="w-px h-8 bg-white/8"/>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ════ TIMETABLE ════ */}
+          {view==="timetable"&&(
+            <TimetableView
+              timetable={timetable}
+              adminUnlocked={adminUnlocked}
+              onUpdateTimetable={handleUpdateTimetable}
+              showToast={showToast}
+            />
+          )}
+
+          {/* ════ LEADERBOARD ════ */}
+          {view==="leaderboard"&&(
+            <div className="slide-in">
+              <div className="flex items-center gap-3 mb-8">
+                <button onClick={()=>setView("home")} className="text-white/40 hover:text-white font-bold text-sm transition-colors btn-press">← Home</button>
+                <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.8rem",fontWeight:800,background:"linear-gradient(135deg,#34d399,#10b981)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>🏆 Leaderboard</h1>
+              </div>
+              {people.length===0?(
+                <div className="text-center py-20 text-white/30"><div className="text-6xl mb-4">🏆</div><p className="font-bold">No kids yet — add some in Admin!</p></div>
+              ):(
+                <div className="space-y-3">
+                  {leaderboard.map((p,i)=>{
+                    const medals=["🥇","🥈","🥉"];
+                    return (
+                      <button key={p.id} onClick={()=>openProfile(p.id)} className="card-hover w-full rounded-2xl p-4 text-left btn-press" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                        <div className="flex items-center gap-4">
+                          <div className="text-3xl w-12 text-center">{medals[i]||`#${i+1}`}</div>
+                          <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl bg-gradient-to-br ${p.bg}`}>{p.avatar}</div>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-extrabold text-white">{p.name}</div>
+                            <div className="flex items-center gap-3 mt-1">
+                              {p.goal>0&&<div className="flex-1 max-w-[120px]"><ProgressBar value={p.stars} max={p.goal} height={6}/></div>}
+                              <div className="text-xs text-white/40 font-semibold">{p.achievements?.length||0} badges · 🔥 {p.streak||0} day streak</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-2xl font-black text-yellow-400">⭐ {p.stars}</div>
+                            <div className="text-xs text-red-400/70 font-bold">❌ {p.xs}</div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ════ KIDS BOARD ════ */}
+          {view==="kids"&&(
+            <div className="slide-in">
+              <div className="flex items-center gap-3 mb-8">
+                <button onClick={()=>setView("home")} className="text-white/40 hover:text-white font-bold text-sm transition-colors btn-press">← Home</button>
+                <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.8rem",fontWeight:800,background:"linear-gradient(135deg,#fbbf24,#f472b6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>Kids Board</h1>
+              </div>
+              {people.length===0?(
+                <div className="text-center py-24">
+                  <div className="text-8xl mb-4">🌟</div>
+                  <h2 className="text-2xl font-bold text-white/60 mb-2">No kids yet!</h2>
+                  <p className="text-white/30 mb-6">Ask a parent to add kids in the Admin panel.</p>
+                  <button onClick={()=>setView("admin-login")} className="px-6 py-3 rounded-2xl font-bold btn-press" style={{background:"linear-gradient(135deg,#7c3aed,#6d28d9)"}}>🔐 Go to Admin</button>
+                </div>
+              ):(
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {people.map(p=>{
+                    const streak = p.streak||0;
+                    const pct = p.goal>0?Math.min(100,(p.stars/p.goal)*100):null;
+                    return (
+                      <button key={p.id} onClick={()=>openProfile(p.id)} className="card-hover rounded-3xl overflow-hidden text-left" style={{background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.09)"}}>
+                        <div className={`bg-gradient-to-br ${p.bg} p-5 flex items-center gap-3`}>
+                          <span className="text-5xl drop-shadow-lg">{p.avatar}</span>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-extrabold text-xl text-white">{p.name}</div>
+                            <div className="flex gap-2 mt-1 flex-wrap">
+                              {streak>0&&<span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-bold">🔥 {streak}d streak</span>}
+                              {(p.achievements?.length||0)>0&&<span className="text-xs bg-white/20 px-2 py-0.5 rounded-full font-bold">🏅 {p.achievements.length}</span>}
+                            </div>
+                          </div>
+                        </div>
+                        {pct!==null&&<div className="px-4 pt-3"><ProgressBar value={p.stars} max={p.goal}/><div className="text-xs text-white/40 font-bold mt-1 text-right">{p.stars}/{p.goal} ⭐ goal</div></div>}
+                        <div className="p-4 flex gap-3">
+                          <div className="flex-1 rounded-2xl p-3 text-center" style={{background:"rgba(251,191,36,0.1)",border:"1px solid rgba(251,191,36,0.2)"}}>
+                            <div className="text-3xl font-black text-yellow-400">{p.stars}</div>
+                            <div className="text-xs text-yellow-400/60 font-bold mt-1">⭐ Stars</div>
+                          </div>
+                          <div className="flex-1 rounded-2xl p-3 text-center" style={{background:"rgba(239,68,68,0.1)",border:"1px solid rgba(239,68,68,0.2)"}}>
+                            <div className="text-3xl font-black text-red-400">{p.xs}</div>
+                            <div className="text-xs text-red-400/60 font-bold mt-1">❌ X Marks</div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ════ PROFILE ════ */}
+          {view==="profile"&&selectedPerson&&(()=>{
+            const p = selectedPerson;
+            const myPendingReqs = new Set(requests.filter(r=>r.personId===p.id&&r.status==="pending").map(r=>r.eventId));
+            const myDeniedReqs  = new Set(requests.filter(r=>r.personId===p.id&&r.status==="denied").map(r=>r.eventId));
+            const pct = p.goal>0?Math.min(100,(p.stars/p.goal)*100):null;
+            const streak = p.streak||0;
+            return (
+              <div className="slide-in">
+                <button onClick={()=>setView("kids")} className="mb-6 text-white/40 hover:text-white font-bold text-sm transition-colors btn-press">← Back to Kids</button>
+                <div className="rounded-3xl overflow-hidden mb-4" style={{border:"1px solid rgba(255,255,255,0.1)"}}>
+                  <div className={`bg-gradient-to-br ${p.bg} p-7 flex items-center gap-5 relative overflow-hidden`}>
+                    <div className="absolute right-4 top-4 flex gap-2">
+                      {streak>0&&<span className="px-3 py-1 rounded-full text-sm font-black bg-white/20">🔥 {streak}d</span>}
+                    </div>
+                    <span className="text-8xl drop-shadow-2xl">{p.avatar}</span>
+                    <div className="flex-1">
+                      <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"2.2rem",fontWeight:800}}>{p.name}</h1>
+                      <p className="text-white/60 mt-1 text-sm">{p.history.length} events · {p.achievements?.length||0} achievements</p>
+                    </div>
+                  </div>
+                  <div className="p-5 grid grid-cols-2 gap-4" style={{background:"rgba(255,255,255,0.03)"}}>
+                    <div className="rounded-2xl p-4 text-center star-glow" style={{background:"rgba(251,191,36,0.08)",border:"1px solid rgba(251,191,36,0.25)"}}>
+                      <div className="text-5xl font-black text-yellow-400">{p.stars}</div>
+                      <div className="text-yellow-400/70 font-bold mt-1 text-sm">⭐ Total Stars</div>
+                    </div>
+                    <div className="rounded-2xl p-4 text-center" style={{background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.25)"}}>
+                      <div className="text-5xl font-black text-red-400">{p.xs}</div>
+                      <div className="text-red-400/70 font-bold mt-1 text-sm">❌ Total X Marks</div>
+                    </div>
+                  </div>
+                  {pct!==null&&(
+                    <div className="px-5 pb-5" style={{background:"rgba(255,255,255,0.03)"}}>
+                      <div className="flex justify-between text-xs font-bold text-white/50 mb-2"><span>🎯 Goal Progress</span><span>{p.stars}/{p.goal} stars ({Math.round(pct)}%)</span></div>
+                      <ProgressBar value={p.stars} max={p.goal} height={10}/>
+                    </div>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  <button onClick={()=>setComplaintModal(p.id)} className="py-3 rounded-2xl font-black btn-press text-sm" style={{background:"linear-gradient(135deg,#6366f1,#4f46e5)",boxShadow:"0 4px 20px rgba(99,102,241,0.25)"}}>📝 Complaint</button>
+                  {adminUnlocked&&<>
+                    <button onClick={()=>{}} className="py-3 rounded-2xl font-black btn-press text-sm opacity-0 pointer-events-none"/>
+                    <button onClick={()=>setAwardModal({personId:p.id,type:"star"})} className="py-3 rounded-2xl font-black btn-press text-sm" style={{background:"linear-gradient(135deg,#f59e0b,#d97706)",boxShadow:"0 4px 20px rgba(245,158,11,0.25)"}}>⭐ Give Stars</button>
+                    <button onClick={()=>setAwardModal({personId:p.id,type:"x"})} className="py-3 rounded-2xl font-black btn-press text-sm" style={{background:"linear-gradient(135deg,#ef4444,#dc2626)",boxShadow:"0 4px 20px rgba(239,68,68,0.25)"}}>❌ Give X</button>
+                  </>}
+                </div>
+                {adminUnlocked&&(
+                  <div className="flex gap-2 mb-4">
+                    <button onClick={()=>setGoalModal(p.id)} className="flex-1 py-2 rounded-xl font-black text-xs btn-press" style={{background:"rgba(251,191,36,0.1)",color:"#fbbf24",border:"1px solid rgba(251,191,36,0.2)"}}>🎯 Set Goal</button>
+                    <button onClick={()=>setNoteModal(p.id)} className="flex-1 py-2 rounded-xl font-black text-xs btn-press" style={{background:"rgba(99,102,241,0.1)",color:"#818cf8",border:"1px solid rgba(99,102,241,0.2)"}}>📌 Add Note</button>
+                    <button onClick={()=>resetPerson(p.id)} className="flex-1 py-2 rounded-xl font-black text-xs btn-press" style={{background:"rgba(255,255,255,0.05)",color:"rgba(255,255,255,0.35)"}}>🔄 Reset</button>
+                  </div>
+                )}
+                <div className="flex gap-1 mb-4 p-1 rounded-2xl" style={{background:"rgba(255,255,255,0.04)"}}>
+                  {[{id:"history",label:"📋 History"},{id:"achievements",label:"🏅 Badges"},{id:"notes",label:`📌 Notes${(p.notes?.length||0)>0?` (${p.notes.length})`:""}`}].map(t=>(
+                    <button key={t.id} onClick={()=>setProfileTab(t.id)} className="flex-1 py-2 rounded-xl font-black text-xs btn-press transition-all"
+                      style={{background:profileTab===t.id?"rgba(255,255,255,0.1)":"transparent",color:profileTab===t.id?"white":"rgba(255,255,255,0.4)"}}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                {profileTab==="history"&&(
+                  <div className="rounded-3xl p-4" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                    <div className="flex gap-2 mb-4 flex-wrap">
+                      <input value={histSearch} onChange={e=>setHistSearch(e.target.value)} placeholder="🔍 Search history…"
+                        className="flex-1 min-w-0 rounded-xl px-3 py-2 text-sm font-semibold text-white"
+                        style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.1)",outline:"none"}}/>
+                      {["all","star","x"].map(f=>(
+                        <button key={f} onClick={()=>setHistFilter(f)} className="px-3 py-2 rounded-xl text-xs font-black btn-press"
+                          style={{background:histFilter===f?"rgba(255,255,255,0.15)":"rgba(255,255,255,0.05)",color:histFilter===f?"white":"rgba(255,255,255,0.4)"}}>
+                          {f==="all"?"All":f==="star"?"⭐ Stars":"❌ X Marks"}
+                        </button>
+                      ))}
+                    </div>
+                    {filteredHistory.length===0?(
+                      <div className="text-center py-10 text-white/25 font-semibold">{histSearch?"No results found.":"No events yet!"}</div>
+                    ):(
+                      <div className="space-y-2 max-h-[480px] overflow-y-auto pr-1">
+                        {filteredHistory.map(h=>{
+                          const isStar=h.type==="star";
+                          const isPending=myPendingReqs.has(h.id);
+                          const isDenied=myDeniedReqs.has(h.id);
+                          return (
+                            <div key={h.id} className="rounded-2xl p-3" style={{background:isStar?"rgba(251,191,36,0.05)":"rgba(239,68,68,0.05)",border:`1px solid ${isStar?"rgba(251,191,36,0.14)":"rgba(239,68,68,0.14)"}`}}>
+                              <p className="font-bold text-white/85 text-sm mb-2">"{h.reason}"</p>
+                              <div className="flex items-center justify-between flex-wrap gap-2">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-black text-xs" style={{background:isStar?"rgba(251,191,36,0.15)":"rgba(239,68,68,0.15)",color:isStar?"#fbbf24":"#f87171"}}>
+                                    {isStar?"⭐":"❌"} {h.amount} {isStar?`star${h.amount>1?"s":""}`:  `X${h.amount>1?"s":""}`}
+                                  </span>
+                                  <span className="text-xs text-white/30 font-semibold">{h.date}{h.time?` · ${h.time}`:""}</span>
+                                </div>
+                                <div className="flex gap-1.5">
+                                  {adminUnlocked&&<button onClick={()=>removeEntry(p.id,h.id)} className="px-2.5 py-1 rounded-lg text-xs font-black btn-press" style={{background:"rgba(239,68,68,0.12)",color:"rgba(239,68,68,0.7)"}}>🗑️</button>}
+                                  {!adminUnlocked&&(isPending?
+                                    <span className="px-2.5 py-1 rounded-lg text-xs font-black" style={{background:"rgba(234,179,8,0.12)",color:"rgba(234,179,8,0.7)"}}>🕐 Pending</span>:
+                                    isDenied?
+                                    <span className="px-2.5 py-1 rounded-lg text-xs font-black" style={{background:"rgba(239,68,68,0.1)",color:"rgba(239,68,68,0.5)"}}>✗ Denied</span>:
+                                    <button onClick={()=>setRemoveModal({personId:p.id,event:h})} className="px-2.5 py-1 rounded-lg text-xs font-black btn-press" style={{background:"rgba(234,179,8,0.12)",color:"rgba(234,179,8,0.8)"}}>🙋 Remove?</button>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+                {profileTab==="achievements"&&(
+                  <div className="rounded-3xl p-5" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-4">
+                      {ACHIEVEMENTS.map(a=>{
+                        const unlocked=(p.achievements||[]).includes(a.id);
+                        return (
+                          <div key={a.id} title={a.desc} className="text-center" style={{opacity:unlocked?1:0.3,filter:unlocked?"none":"grayscale(1)"}}>
+                            <div className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-1" style={{background:unlocked?"rgba(255,255,255,0.1)":"rgba(255,255,255,0.04)",border:`1px solid ${unlocked?"rgba(255,255,255,0.2)":"rgba(255,255,255,0.06)"}`,boxShadow:unlocked?"0 0 15px rgba(255,255,255,0.1)":"none"}}>
+                              {a.emoji}
+                            </div>
+                            <div className="text-xs font-bold text-white/60 leading-tight">{a.title}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {(p.achievements?.length||0)===0&&<p className="text-center text-white/30 text-sm mt-4">No badges yet — keep earning stars! 🌟</p>}
+                  </div>
+                )}
+                {profileTab==="notes"&&(
+                  <div className="rounded-3xl p-4" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                    {!adminUnlocked&&<p className="text-center text-white/30 text-sm py-4">Notes are private to parents.</p>}
+                    {adminUnlocked&&(p.notes||[]).length===0&&<p className="text-center text-white/30 text-sm py-6">No notes yet. Use the "Add Note" button above.</p>}
+                    {adminUnlocked&&(
+                      <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+                        {(p.notes||[]).map(n=>(
+                          <div key={n.id} className="rounded-xl p-3" style={{background:"rgba(99,102,241,0.06)",border:"1px solid rgba(99,102,241,0.15)"}}>
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="text-white/80 text-sm font-semibold flex-1">{n.text}</p>
+                              <button onClick={()=>deleteNote(p.id,n.id)} className="text-white/20 hover:text-red-400 btn-press text-sm">🗑️</button>
+                            </div>
+                            <p className="text-white/30 text-xs mt-1">{n.date}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+
+          {/* ════ ADMIN LOGIN ════ */}
+          {view==="admin-login"&&(
+            <div className="slide-in max-w-md mx-auto mt-10">
+              {/* Decorative glow */}
+              <div className="absolute left-1/2 top-32 w-72 h-72 rounded-full pointer-events-none" style={{transform:"translateX(-50%)",background:"radial-gradient(circle,rgba(124,58,237,0.18),transparent)",filter:"blur(40px)"}}/>
+              <div className="relative rounded-3xl overflow-hidden" style={{background:"rgba(255,255,255,0.035)",border:"1px solid rgba(139,92,246,0.25)",boxShadow:"0 0 80px rgba(124,58,237,0.12)"}}>
+                {/* Top banner */}
+                <div className="px-8 pt-8 pb-6 text-center" style={{background:"linear-gradient(180deg,rgba(124,58,237,0.12) 0%,transparent 100%)"}}>
+                  <div className="relative inline-block mb-4">
+                    <div className="text-6xl" style={{filter:"drop-shadow(0 0 20px rgba(167,139,250,0.6))"}}>{lockTimer>0?"🔒":"🛡️"}</div>
+                    {lockTimer>0&&<div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black" style={{background:"#ef4444"}}>🔴</div>}
+                  </div>
+                  <h2 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.9rem",fontWeight:800,background:"linear-gradient(135deg,#c4b5fd,#a78bfa,#818cf8)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>Parent Login</h2>
+                  <p className="text-white/35 text-sm mt-1 font-semibold">Secure admin access — parents only</p>
+                </div>
+                <div className="px-8 pb-8">
+                  {lockTimer>0?(
+                    <div className="rounded-2xl p-5 mb-4 text-center" style={{background:"rgba(239,68,68,0.06)",border:"1px solid rgba(239,68,68,0.25)"}}>
+                      <div className="text-3xl mb-2">🔒</div>
+                      <p className="font-black text-red-400 text-sm">Too many failed attempts</p>
+                      <p className="text-white/50 text-xs mt-1">Locked for <span className="text-red-400 font-black">{Math.floor(lockTimer/60)}m {lockTimer%60}s</span></p>
+                      <div className="mt-3 h-1.5 rounded-full overflow-hidden" style={{background:"rgba(239,68,68,0.15)"}}>
+                        <div className="h-full rounded-full transition-all" style={{width:`${(lockTimer/(15*60))*100}%`,background:"linear-gradient(90deg,#ef4444,#f87171)"}}/>
+                      </div>
+                    </div>
+                  ):(
+                    <>
+                      <label className="block text-xs font-black text-white/40 mb-2 uppercase tracking-widest">Password</label>
+                      <div className="relative mb-3">
+                        <input type="password" value={pwInput}
+                          onChange={e=>{setPwInput(e.target.value);setPwError("");}}
+                          onKeyDown={e=>e.key==="Enter"&&unlockAdmin()}
+                          placeholder="Enter admin password"
+                          className="w-full rounded-2xl px-4 py-3.5 font-bold text-white text-base"
+                          style={{background:"rgba(255,255,255,0.06)",border:`1.5px solid ${pwError?"rgba(239,68,68,0.5)":"rgba(139,92,246,0.3)"}`,outline:"none",letterSpacing:"0.1em",paddingRight:"3rem",boxShadow:pwError?"0 0 0 3px rgba(239,68,68,0.1)":"0 0 0 3px rgba(124,58,237,0.06)"}} autoFocus/>
+                      </div>
+                      {pwError&&(
+                        <div className="flex items-center gap-2 rounded-xl px-3 py-2.5 mb-3" style={{background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.2)"}}>
+                          <span className="text-sm">{bfState.attempts>=5?"🔒":"⚠️"}</span>
+                          <p className="text-red-400 text-xs font-bold">{pwError}</p>
+                        </div>
+                      )}
+                      {bfState.attempts>0&&bfState.attempts<5&&!pwError&&(
+                        <p className="text-yellow-400/60 text-xs font-bold mb-3">⚠️ {5-bfState.attempts} attempt{5-bfState.attempts!==1?"s":""} remaining before lockout</p>
+                      )}
+                      <button onClick={unlockAdmin} disabled={!pwInput}
+                        className="w-full py-3.5 rounded-2xl font-black text-base btn-press mt-1"
+                        style={{background:pwInput?"linear-gradient(135deg,#7c3aed,#6d28d9,#5b21b6)":"rgba(255,255,255,0.07)",opacity:pwInput?1:0.4,boxShadow:pwInput?"0 4px 24px rgba(124,58,237,0.45)":"none",letterSpacing:"0.03em"}}>
+                        🔓 Unlock Admin Panel
+                      </button>
+                    </>
+                  )}
+                  <div className="mt-5 flex items-center gap-3">
+                    <div className="flex-1 h-px" style={{background:"rgba(255,255,255,0.06)"}}/>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full" style={{background:"#34d399"}}/>
+                      <span className="text-white/20 text-xs font-semibold">SHA-256 · Brute-force protected</span>
+                    </div>
+                    <div className="flex-1 h-px" style={{background:"rgba(255,255,255,0.06)"}}/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ════ ADMIN PANEL ════ */}
+          {view==="admin"&&adminUnlocked&&(
+            <div className="slide-in">
+              <div className="flex items-center justify-between mb-5">
+                <h1 style={{fontFamily:"'Baloo 2',sans-serif",fontSize:"1.8rem",fontWeight:800,color:"#a78bfa"}}>🛡️ Admin Panel</h1>
+                <div className="flex gap-2 items-center">
+                  {adminTab==="kids"&&<button onClick={()=>setShowAddPerson(!showAddPerson)} className="px-4 py-2.5 rounded-2xl font-black text-sm btn-press" style={{background:"linear-gradient(135deg,#7c3aed,#6d28d9)"}}>{showAddPerson?"✕ Cancel":"+ Add Kid"}</button>}
+                  {adminTab==="timetable"&&<button onClick={()=>setView("timetable")} className="px-4 py-2.5 rounded-2xl font-black text-sm btn-press" style={{background:"linear-gradient(135deg,#38bdf8,#0284c7)"}}>Open Timetable →</button>}
+                  <button onClick={handleLogout} className="px-3 py-2.5 rounded-2xl font-black text-xs btn-press" style={{background:"rgba(239,68,68,0.1)",color:"rgba(239,68,68,0.7)",border:"1px solid rgba(239,68,68,0.15)"}}>🚪 Logout</button>
+                </div>
+              </div>
+              <div className="flex gap-1 p-1 rounded-2xl mb-6" style={{background:"rgba(255,255,255,0.04)"}}>
+                {[
+                  {id:"kids",      label:"👧 Kids"},
+                  {id:"timetable", label:"🗓️ Schedule"},
+                  {id:"inbox",     label:`📬${pendingCount>0?` ${pendingCount}`:""}`},
+                  {id:"stats",     label:"📊 Stats"},
+                  {id:"security",  label:"🔒 Security"},
+                ].map(t=>(
+                  <button key={t.id} onClick={()=>setAdminTab(t.id)} className="flex-1 py-2.5 rounded-xl font-black text-xs btn-press transition-all"
+                    style={{background:adminTab===t.id?"rgba(139,92,246,0.3)":"transparent",color:adminTab===t.id?"#c4b5fd":"rgba(255,255,255,0.4)"}}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* KIDS TAB */}
+              {adminTab==="kids"&&(
+                <>
+                  {showAddPerson&&(
+                    <div className="rounded-3xl p-5 mb-5 slide-in" style={{background:"rgba(139,92,246,0.07)",border:"1px solid rgba(139,92,246,0.3)"}}>
+                      <h3 className="font-extrabold text-purple-300 mb-4">👤 New Person</h3>
+                      <div className="space-y-4">
+                        <input autoFocus value={newName} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addPerson()} placeholder="Name…"
+                          className="w-full rounded-2xl px-4 py-3 font-bold text-white"
+                          style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.14)",outline:"none"}}/>
+                        <div>
+                          <p className="text-xs font-black text-white/40 mb-2 uppercase tracking-widest">Avatar</p>
+                          <div className="flex flex-wrap gap-2">{AVATARS.map(a=><button key={a} onClick={()=>setNewAvatar(a)} className="text-2xl w-11 h-11 rounded-xl btn-press" style={{background:newAvatar===a?"rgba(251,191,36,0.2)":"rgba(255,255,255,0.06)",border:`2px solid ${newAvatar===a?"#fbbf24":"transparent"}`}}>{a}</button>)}</div>
+                        </div>
+                        <div>
+                          <p className="text-xs font-black text-white/40 mb-2 uppercase tracking-widest">Card Color</p>
+                          <div className="flex flex-wrap gap-2">{BG_COLORS.map(bg=><button key={bg} onClick={()=>setNewBg(bg)} className={`w-9 h-9 rounded-xl bg-gradient-to-br ${bg} btn-press`} style={{border:`3px solid ${newBg===bg?"white":"transparent"}`}}/>)}</div>
+                        </div>
+                        <button onClick={addPerson} disabled={!newName.trim()} className="w-full py-3 rounded-2xl font-black text-lg btn-press" style={{background:newName.trim()?"linear-gradient(135deg,#10b981,#059669)":"rgba(255,255,255,0.07)",opacity:newName.trim()?1:0.4}}>✅ Add {newName||"Person"}</button>
+                      </div>
+                    </div>
+                  )}
+                  {people.length===0?(
+                    <div className="text-center py-16 text-white/25"><div className="text-5xl mb-3">👨‍👩‍👧‍👦</div><p className="font-bold">No kids yet. Hit "+ Add Kid" to start!</p></div>
+                  ):(
+                    <div className="space-y-3">
+                      {people.map(p=>(
+                        <div key={p.id} className="rounded-3xl overflow-hidden" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                          <div className={`bg-gradient-to-r ${p.bg} p-4 flex items-center gap-3`}>
+                            <span className="text-4xl">{p.avatar}</span>
+                            <div className="flex-1">
+                              <div className="font-extrabold text-lg text-white">{p.name}</div>
+                              <div className="text-white/60 text-xs">⭐ {p.stars} · ❌ {p.xs} · 🏅 {p.achievements?.length||0} badges</div>
+                            </div>
+                            <button onClick={()=>openProfile(p.id)} className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/20 hover:bg-white/30 transition-colors btn-press">Profile →</button>
+                          </div>
+                          <div className="p-3 grid grid-cols-2 gap-2">
+                            <button onClick={()=>setAwardModal({personId:p.id,type:"star"})} className="py-2.5 rounded-2xl font-black btn-press text-sm" style={{background:"linear-gradient(135deg,#f59e0b,#d97706)"}}>⭐ Give Stars</button>
+                            <button onClick={()=>setAwardModal({personId:p.id,type:"x"})} className="py-2.5 rounded-2xl font-black btn-press text-sm" style={{background:"linear-gradient(135deg,#ef4444,#dc2626)"}}>❌ Give X</button>
+                            <button onClick={()=>setGoalModal(p.id)} className="py-2 rounded-xl font-black text-xs btn-press" style={{background:"rgba(251,191,36,0.1)",color:"#fbbf24"}}>🎯 Set Goal</button>
+                            <button onClick={()=>setNoteModal(p.id)} className="py-2 rounded-xl font-black text-xs btn-press" style={{background:"rgba(99,102,241,0.1)",color:"#818cf8"}}>📌 Add Note</button>
+                          </div>
+                          <div className="px-3 pb-3 flex gap-2">
+                            <button onClick={()=>resetPerson(p.id)} className="flex-1 py-1.5 rounded-xl text-xs font-bold btn-press" style={{background:"rgba(255,255,255,0.04)",color:"rgba(255,255,255,0.3)"}}>🔄 Reset</button>
+                            <button onClick={()=>removePerson(p.id)} className="flex-1 py-1.5 rounded-xl text-xs font-bold btn-press" style={{background:"rgba(239,68,68,0.08)",color:"rgba(239,68,68,0.6)"}}>🗑️ Remove</button>
+                          </div>
+                          {/* Expandable history with delete */}
+                          <div className="px-3 pb-3">
+                            <button onClick={()=>toggleKidHistory(p.id)} className="w-full py-1.5 rounded-xl text-xs font-black btn-press flex items-center justify-center gap-1.5"
+                              style={{background:"rgba(255,255,255,0.04)",color:"rgba(255,255,255,0.35)",border:"1px solid rgba(255,255,255,0.07)"}}>
+                              📋 {expandedKidHistory.has(p.id)?"Hide":"Show"} History
+                              {p.history.length>0&&<span className="px-1.5 py-0.5 rounded-full font-black" style={{background:"rgba(255,255,255,0.08)",fontSize:"10px"}}>{p.history.length}</span>}
+                              <span style={{fontSize:"10px",opacity:0.5}}>{expandedKidHistory.has(p.id)?"▲":"▼"}</span>
+                            </button>
+                            {expandedKidHistory.has(p.id)&&(
+                              <div className="mt-2 space-y-1.5 max-h-52 overflow-y-auto">
+                                {p.history.length===0&&<p className="text-center text-white/25 text-xs py-3 font-semibold">No entries yet.</p>}
+                                {p.history.map(h=>{
+                                  const isStar=h.type==="star";
+                                  return (
+                                    <div key={h.id} className="flex items-center gap-2 rounded-xl px-3 py-2" style={{background:isStar?"rgba(251,191,36,0.06)":"rgba(239,68,68,0.06)",border:`1px solid ${isStar?"rgba(251,191,36,0.12)":"rgba(239,68,68,0.12)"}`}}>
+                                      <span className="text-sm flex-shrink-0">{isStar?"⭐":"❌"}</span>
+                                      <span className="text-xs font-black flex-shrink-0" style={{color:isStar?"#fbbf24":"#f87171"}}>{isStar?`×${h.amount} star`:  `×${h.amount} X`}</span>
+                                      <span className="text-xs text-white/60 font-semibold flex-1 truncate">"{h.reason}"</span>
+                                      <span className="text-xs text-white/25 flex-shrink-0">{h.date}</span>
+                                      <button onClick={()=>removeEntry(p.id,h.id)} className="flex-shrink-0 w-6 h-6 rounded-lg flex items-center justify-center text-xs btn-press"
+                                        style={{background:"rgba(239,68,68,0.15)",color:"rgba(239,68,68,0.8)"}} title="Delete this entry">
+                                        🗑️
+                                      </button>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+
+              {/* TIMETABLE TAB (admin quick-access) */}
+              {adminTab==="timetable"&&(
+                <TimetableView
+                  timetable={timetable}
+                  adminUnlocked={adminUnlocked}
+                  onUpdateTimetable={handleUpdateTimetable}
+                  showToast={showToast}
+                />
+              )}
+
+              {/* INBOX TAB */}
+              {adminTab==="inbox"&&(()=>{
+                const pendReqs  = requests.filter(r=>r.status==="pending");
+                const doneReqs  = requests.filter(r=>r.status!=="pending");
+                const pendComps = complaints.filter(c=>c.status==="pending");
+                const seenComps = complaints.filter(c=>c.status==="seen");
+                return (
+                  <div className="space-y-8">
+                    <section>
+                      <h2 className="font-extrabold text-white/50 text-xs uppercase tracking-widest mb-3">🙋 Removal Requests{pendReqs.length>0&&<span className="ml-2 px-2 py-0.5 rounded-full font-black text-yellow-400" style={{background:"rgba(234,179,8,0.15)"}}>{pendReqs.length} pending</span>}</h2>
+                      {pendReqs.length===0&&doneReqs.length===0&&<div className="rounded-2xl p-5 text-center text-white/25 text-sm font-semibold" style={{background:"rgba(255,255,255,0.03)"}}>No removal requests.</div>}
+                      <div className="space-y-2">
+                        {pendReqs.map(r=>{
+                          const person=people.find(p=>p.id===r.personId);
+                          const ev=r.eventSnapshot;
+                          const isStar=ev?.type==="star";
+                          return (
+                            <div key={r.id} className="rounded-2xl p-4" style={{background:"rgba(234,179,8,0.06)",border:"1px solid rgba(234,179,8,0.25)"}}>
+                              <div className="flex items-center gap-2 mb-2"><span>{person?.avatar||"👤"}</span><span className="font-black text-white">{person?.name}</span><span className="text-xs text-white/30 ml-auto">{r.date}</span></div>
+                              <div className="rounded-xl p-2.5 mb-2" style={{background:isStar?"rgba(251,191,36,0.07)":"rgba(239,68,68,0.07)",border:`1px solid ${isStar?"rgba(251,191,36,0.15)":"rgba(239,68,68,0.15)"}`}}>
+                                <p className="text-white/70 text-xs font-semibold">"{ev?.reason}"</p>
+                                <span className="text-xs font-black" style={{color:isStar?"#fbbf24":"#f87171"}}>{isStar?"⭐":"❌"} {ev?.amount}</span>
+                              </div>
+                              <p className="text-white/80 text-sm font-semibold mb-3">💬 "{r.reason}"</p>
+                              <div className="flex gap-2">
+                                <button onClick={()=>approveRequest(r.id)} className="flex-1 py-2 rounded-xl text-sm font-black btn-press" style={{background:"linear-gradient(135deg,#10b981,#059669)"}}>✅ Approve</button>
+                                <button onClick={()=>denyRequest(r.id)} className="flex-1 py-2 rounded-xl text-sm font-black btn-press" style={{background:"rgba(239,68,68,0.1)",color:"#f87171"}}>✗ Deny</button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                        {doneReqs.length>0&&<details><summary className="text-xs text-white/30 font-bold py-1 cursor-pointer select-none">Show {doneReqs.length} resolved</summary>
+                          <div className="space-y-1.5 mt-2">{doneReqs.map(r=>{
+                            const person=people.find(p=>p.id===r.personId);
+                            return <div key={r.id} className="rounded-xl p-3 flex items-center gap-3" style={{background:"rgba(255,255,255,0.02)"}}>
+                              <span>{person?.avatar||"👤"}</span><span className="text-sm text-white/50 flex-1 font-semibold truncate">{person?.name}: "{r.reason}"</span>
+                              <span className="text-xs font-black px-2 py-0.5 rounded-lg" style={{background:r.status==="approved"?"rgba(16,185,129,0.15)":"rgba(239,68,68,0.15)",color:r.status==="approved"?"#34d399":"#f87171"}}>{r.status==="approved"?"✅":"✗"}</span>
+                            </div>;
+                          })}</div>
+                        </details>}
+                      </div>
+                    </section>
+                    <section>
+                      <h2 className="font-extrabold text-white/50 text-xs uppercase tracking-widest mb-3">📝 Complaints{pendComps.length>0&&<span className="ml-2 px-2 py-0.5 rounded-full font-black text-indigo-400" style={{background:"rgba(99,102,241,0.15)"}}>{pendComps.length} new</span>}</h2>
+                      {complaints.length===0&&<div className="rounded-2xl p-5 text-center text-white/25 text-sm font-semibold" style={{background:"rgba(255,255,255,0.03)"}}>No complaints yet.</div>}
+                      <div className="space-y-2">
+                        {[...pendComps,...seenComps].map(c=>{
+                          const person=people.find(p=>p.id===c.personId);
+                          return (
+                            <div key={c.id} className="rounded-2xl p-4" style={{background:c.status==="pending"?"rgba(99,102,241,0.07)":"rgba(255,255,255,0.03)",border:`1px solid ${c.status==="pending"?"rgba(99,102,241,0.3)":"rgba(255,255,255,0.06)"}`}}>
+                              <div className="flex items-center gap-2 mb-2">
+                                <span>{person?.avatar||"👤"}</span><span className="font-black text-white text-sm">{person?.name}</span>
+                                {c.status==="pending"&&<span className="text-xs font-black px-2 py-0.5 rounded-full" style={{background:"rgba(99,102,241,0.2)",color:"#818cf8"}}>NEW</span>}
+                                {c.photo&&<span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{background:"rgba(255,255,255,0.07)",color:"rgba(255,255,255,0.5)"}}>📎 photo</span>}
+                                <span className="text-xs text-white/30 ml-auto">{c.date}</span>
+                              </div>
+                              <p className="text-white/80 text-sm font-semibold mb-3">"{c.text}"</p>
+                              {c.photo&&(
+                                <div className="mb-3 rounded-xl overflow-hidden" style={{border:"1px solid rgba(255,255,255,0.1)"}}>
+                                  <img src={c.photo} alt="Complaint photo" style={{width:"100%",maxHeight:"200px",objectFit:"cover",display:"block"}}/>
+                                </div>
+                              )}
+                              <div className="flex gap-2">
+                                {c.status==="pending"&&<button onClick={()=>markSeen(c.id)} className="flex-1 py-1.5 rounded-xl text-xs font-black btn-press" style={{background:"rgba(99,102,241,0.15)",color:"#818cf8"}}>👁 Mark Seen</button>}
+                                <button onClick={()=>deleteComplaint(c.id)} className="flex-1 py-1.5 rounded-xl text-xs font-black btn-press" style={{background:"rgba(239,68,68,0.08)",color:"rgba(239,68,68,0.6)"}}>🗑️ Delete</button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  </div>
+                );
+              })()}
+
+              {/* STATS TAB */}
+              {adminTab==="stats"&&(
+                <div className="space-y-6">
+                  {people.length===0&&<div className="text-center py-16 text-white/25"><div className="text-5xl mb-3">📊</div><p className="font-bold">No kids to show stats for yet.</p></div>}
+                  {people.map(p=>{
+                    const total = p.stars+p.xs;
+                    const starPct = total>0?(p.stars/total*100):0;
+                    const xPct   = total>0?(p.xs/total*100):0;
+                    const weekAgo = Date.now() - 7*24*60*60*1000;
+                    const thisWeek = p.history.filter(h => parseDateStr(h.date).getTime() >= weekAgo);
+                    const weekStars = thisWeek.filter(h=>h.type==="star").reduce((s,h)=>s+h.amount,0);
+                    const weekXs    = thisWeek.filter(h=>h.type==="x").reduce((s,h)=>s+h.amount,0);
+                    return (
+                      <div key={p.id} className="rounded-3xl p-5" style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)"}}>
+                        <div className="flex items-center gap-3 mb-4">
+                          <span className="text-3xl">{p.avatar}</span>
+                          <div>
+                            <div className="font-extrabold text-white">{p.name}</div>
+                            <div className="text-white/40 text-xs">{p.history.length} total events · 🔥 {p.streak||0} day streak</div>
+                          </div>
+                          <button onClick={()=>openProfile(p.id)} className="ml-auto px-3 py-1.5 rounded-xl text-xs font-bold btn-press" style={{background:"rgba(255,255,255,0.07)"}}>Profile →</button>
+                        </div>
+                        <div className="mb-3">
+                          <div className="flex justify-between text-xs font-bold text-white/50 mb-1"><span>⭐ {p.stars} stars</span><span>❌ {p.xs} X marks</span></div>
+                          <div className="flex h-4 rounded-full overflow-hidden gap-0.5">
+                            <div className="rounded-l-full transition-all" style={{width:`${starPct}%`,background:"linear-gradient(90deg,#f59e0b,#fbbf24)"}}/>
+                            <div className="rounded-r-full transition-all" style={{width:`${xPct}%`,background:"linear-gradient(90deg,#dc2626,#ef4444)"}}/>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="rounded-xl p-2 text-center" style={{background:"rgba(251,191,36,0.08)"}}>
+                            <div className="font-black text-yellow-400">{weekStars}</div>
+                            <div className="text-xs text-white/40">⭐ this week</div>
+                          </div>
+                          <div className="rounded-xl p-2 text-center" style={{background:"rgba(239,68,68,0.08)"}}>
+                            <div className="font-black text-red-400">{weekXs}</div>
+                            <div className="text-xs text-white/40">❌ this week</div>
+                          </div>
+                          <div className="rounded-xl p-2 text-center" style={{background:"rgba(139,92,246,0.08)"}}>
+                            <div className="font-black text-purple-400">{p.achievements?.length||0}</div>
+                            <div className="text-xs text-white/40">🏅 badges</div>
+                          </div>
+                        </div>
+                        {p.goal>0&&<div className="mt-3">
+                          <div className="flex justify-between text-xs font-bold text-white/50 mb-1"><span>🎯 Goal Progress</span><span>{p.stars}/{p.goal} ({Math.round(Math.min(100,(p.stars/p.goal)*100))}%)</span></div>
+                          <ProgressBar value={p.stars} max={p.goal} height={8}/>
+                        </div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* SECURITY TAB */}
+              {adminTab==="security"&&(()=>{
+                const strength=pwStrength(pwNew);
+                const strengthLabels=["","Weak","Fair","Good","Strong","🔒 Max"];
+                const strengthColors=["","#ef4444","#f97316","#eab308","#34d399","#a78bfa"];
+                return (
+                  <div className="space-y-6">
+
+                    {/* Password Change */}
+                    <section className="rounded-3xl p-6" style={{background:"rgba(139,92,246,0.05)",border:"1px solid rgba(139,92,246,0.2)"}}>
+                      <div className="flex items-center gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl" style={{background:"rgba(139,92,246,0.15)"}}>🔑</div>
+                        <div><div className="font-extrabold text-white">Change Password</div><div className="text-white/35 text-xs">SHA-256 hashed · never stored in plain text</div></div>
+                      </div>
+                      <div className="space-y-3">
+                        {[
+                          {label:"Current Password",val:pwOld,set:setPwOld,show:showOld,setShow:setShowOld},
+                          {label:"New Password",val:pwNew,set:setPwNew,show:showNew,setShow:setShowNew},
+                          {label:"Confirm New Password",val:pwConf,set:setPwConf,show:showConf,setShow:setShowConf},
+                        ].map(({label,val,set,show,setShow})=>(
+                          <div key={label}>
+                            <label className="block text-xs font-black text-white/40 mb-1.5 uppercase tracking-widest">{label}</label>
+                            <div className="relative">
+                              <input type={show?"text":"password"} value={val} onChange={e=>{set(e.target.value);setPwChgError("");setPwChgOk(false);}}
+                                placeholder="••••••••"
+                                className="w-full rounded-xl px-4 py-2.5 font-bold text-white text-sm"
+                                style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.12)",outline:"none",paddingRight:"3rem"}}/>
+                              <button onClick={()=>setShow(s=>!s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white text-sm">{show?"🙈":"👁"}</button>
+                            </div>
+                          </div>
+                        ))}
+                        {/* Strength meter */}
+                        {pwNew&&(
+                          <div>
+                            <div className="flex justify-between text-xs font-bold mb-1" style={{color:strengthColors[strength]||"#ef4444"}}>
+                              <span>Password strength</span><span>{strengthLabels[strength]||"Too weak"}</span>
+                            </div>
+                            <div className="flex gap-1">
+                              {[1,2,3,4,5].map(i=>(
+                                <div key={i} className="flex-1 h-1.5 rounded-full transition-all duration-700"
+                                  style={{background:i<=strength?strengthColors[strength]||"#ef4444":"rgba(255,255,255,0.08)"}}/>
+                              ))}
+                            </div>
+                            <div className="mt-2 grid grid-cols-2 gap-1">
+                              {[
+                                {ok:pwNew.length>=8,label:"8+ characters"},
+                                {ok:pwNew.length>=12,label:"12+ characters"},
+                                {ok:/[A-Z]/.test(pwNew),label:"Uppercase letter"},
+                                {ok:/[0-9]/.test(pwNew),label:"Number"},
+                                {ok:/[^A-Za-z0-9]/.test(pwNew),label:"Special character"},
+                              ].map(({ok,label})=>(
+                                <div key={label} className="flex items-center gap-1.5 text-xs font-semibold" style={{color:ok?"#34d399":"rgba(255,255,255,0.25)"}}>
+                                  <span>{ok?"✓":"○"}</span><span>{label}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {pwChgError&&<div className="rounded-xl px-3 py-2 text-xs font-bold text-red-400" style={{background:"rgba(239,68,68,0.08)",border:"1px solid rgba(239,68,68,0.2)"}}>{pwChgError}</div>}
+                        {pwChgOk&&<div className="rounded-xl px-3 py-2 text-xs font-black text-emerald-400 flex items-center gap-2" style={{background:"rgba(16,185,129,0.08)",border:"1px solid rgba(16,185,129,0.2)"}}>✅ Password changed successfully!</div>}
+                        <button onClick={handlePasswordChange} disabled={!pwOld||!pwNew||!pwConf}
+                          className="w-full py-3 rounded-2xl font-black text-sm btn-press"
+                          style={{background:(pwOld&&pwNew&&pwConf)?"linear-gradient(135deg,#7c3aed,#6d28d9)":"rgba(255,255,255,0.07)",opacity:(pwOld&&pwNew&&pwConf)?1:0.4,boxShadow:(pwOld&&pwNew&&pwConf)?"0 4px 20px rgba(124,58,237,0.3)":"none"}}>
+                          🔑 Update Password
+                        </button>
+                      </div>
+                    </section>
+
+                    {/* Vercel KV Storage */}
+                    <section className="rounded-3xl p-6" style={{background:"rgba(56,189,248,0.04)",border:"1px solid rgba(56,189,248,0.18)"}}>
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl" style={{background:"rgba(56,189,248,0.12)"}}>▲</div>
+                        <div><div className="font-extrabold text-white">Vercel KV Storage</div><div className="text-white/35 text-xs">Sync data to Vercel KV — persists across devices</div></div>
+                      </div>
+                      <div className="rounded-xl px-3 py-2 mb-4 text-xs font-semibold text-white/40" style={{background:"rgba(255,255,255,0.03)"}}>
+                        ℹ️ Get your KV REST API URL & Token from the Vercel dashboard → Storage → your KV database → ".env.local"
+                      </div>
+                      <div className="space-y-3">
+                        <div>
+                          <label className="block text-xs font-black text-white/40 mb-1.5 uppercase tracking-widest">KV REST API URL</label>
+                          <input value={kvUrl} onChange={e=>setKvUrl(e.target.value)} placeholder="https://xxxx.kv.vercel-storage.com"
+                            className="w-full rounded-xl px-3 py-2.5 font-semibold text-white text-xs"
+                            style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.1)",outline:"none"}}/>
+                        </div>
+                        <div>
+                          <label className="block text-xs font-black text-white/40 mb-1.5 uppercase tracking-widest">KV REST API Token (Read-Write)</label>
+                          <input type="password" value={kvToken} onChange={e=>setKvToken(e.target.value)} placeholder="••••••••••••"
+                            className="w-full rounded-xl px-3 py-2.5 font-semibold text-white text-xs"
+                            style={{background:"rgba(255,255,255,0.07)",border:"1px solid rgba(255,255,255,0.1)",outline:"none"}}/>
+                        </div>
+                        <div className="flex gap-2">
+                          <button onClick={testKvConnection} disabled={!kvUrl||!kvToken} className="flex-1 py-2.5 rounded-xl font-black text-xs btn-press"
+                            style={{background:(kvUrl&&kvToken)?"rgba(56,189,248,0.12)":"rgba(255,255,255,0.05)",color:(kvUrl&&kvToken)?"#38bdf8":"rgba(255,255,255,0.3)",border:"1px solid rgba(56,189,248,0.2)"}}>
+                            {kvTest==="testing"?"⏳ Testing…":kvTest==="ok"?"✅ Connected!":kvTest==="error"?"❌ Failed":"🔗 Test Connection"}
+                          </button>
+                          <button onClick={saveKvConfig} disabled={!kvUrl||!kvToken} className="flex-1 py-2.5 rounded-xl font-black text-xs btn-press"
+                            style={{background:(kvUrl&&kvToken)?"linear-gradient(135deg,#38bdf8,#0284c7)":"rgba(255,255,255,0.05)",opacity:(kvUrl&&kvToken)?1:0.4,boxShadow:(kvUrl&&kvToken)?"0 3px 14px rgba(56,189,248,0.25)":"none"}}>
+                            💾 Save Config
+                          </button>
+                        </div>
+                        {kvUrl&&kvToken&&<div className="flex items-center gap-2 rounded-xl px-3 py-2" style={{background:"rgba(56,189,248,0.06)"}}>
+                          <span className="w-2 h-2 rounded-full" style={{background:"#34d399"}}/>
+                          <span className="text-white/40 text-xs font-semibold">KV configured — data saved to localStorage + Vercel KV</span>
+                        </div>}
+                        {(!kvUrl||!kvToken)&&<div className="flex items-center gap-2 rounded-xl px-3 py-2" style={{background:"rgba(255,255,255,0.03)"}}>
+                          <span className="w-2 h-2 rounded-full" style={{background:"rgba(255,255,255,0.2)"}}/>
+                          <span className="text-white/30 text-xs font-semibold">Not configured — using localStorage only</span>
+                        </div>}
+                      </div>
+                    </section>
+
+                    {/* Session Info */}
+                    <section className="rounded-3xl p-5" style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(255,255,255,0.07)"}}>
+                      <div className="font-extrabold text-white/60 text-xs uppercase tracking-widest mb-3">🛡️ Active Protections</div>
+                      <div className="space-y-2">
+                        {[
+                          {icon:"🔒",label:"SHA-256 password hashing",ok:true},
+                          {icon:"🤖",label:"Brute-force lockout (5 attempts → 15 min)",ok:true},
+                          {icon:"⏱️",label:"Session auto-logout after 30 min inactivity",ok:true},
+                          {icon:"▲",label:"Vercel KV cloud sync",ok:!!(kvUrl&&kvToken)},
+                        ].map(({icon,label,ok})=>(
+                          <div key={label} className="flex items-center gap-3 rounded-xl px-3 py-2" style={{background:ok?"rgba(52,211,153,0.05)":"rgba(255,255,255,0.03)"}}>
+                            <span className="text-base">{icon}</span>
+                            <span className="flex-1 text-xs font-semibold" style={{color:ok?"rgba(110,231,183,0.8)":"rgba(255,255,255,0.25)"}}>{label}</span>
+                            <span className="text-xs font-black" style={{color:ok?"#34d399":"rgba(255,255,255,0.2)"}}>{ok?"✓":"–"}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <button onClick={handleLogout} className="w-full mt-4 py-2.5 rounded-2xl font-black text-sm btn-press" style={{background:"rgba(239,68,68,0.07)",color:"rgba(239,68,68,0.6)",border:"1px solid rgba(239,68,68,0.12)"}}>
+                        🚪 Log Out of Admin
+                      </button>
+                    </section>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+        </main>
+      </div>
+    </>
+  );
+}
+
+const _root = ReactDOM.createRoot(document.getElementById("root"));
+_root.render(<App />);
+  </script>
+</body>
+</html>
